@@ -1,0 +1,12 @@
+2026-12-09T05:36:24.003Z|STEP|UITest|1. Cold launch|
+2026-12-09T05:36:37.562Z|STEP|UITest|2. Push ScreenB onto the navigation stack|
+2026-12-09T05:36:41.143Z|STEP|UITest|3. Pop back to ScreenA (Back button)|
+2026-12-09T05:36:44.686Z|STEP|UITest|4. Present a page sheet|
+2026-12-09T05:36:48.674Z|STEP|UITest|5. Dismiss the page sheet|
+2026-12-09T05:36:51.163Z|STEP|UITest|6. Present full screen|
+2026-12-09T05:36:54.827Z|STEP|UITest|7. Dismiss full screen|
+2026-12-09T05:36:58.446Z|STEP|UITest|8. Rotate to landscape|
+2026-12-09T05:37:01.378Z|STEP|UITest|9. Rotate back to portrait|
+2026-12-09T05:37:04.011Z|STEP|UITest|10. Home button: app goes to the background|
+2026-12-09T05:37:07.496Z|STEP|UITest|11. App returns to the foreground|
+2026-12-09T05:37:11.209Z|STEP|UITest|12. App is terminated (killed, as the system does)|

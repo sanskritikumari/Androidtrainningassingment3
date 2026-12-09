@@ -1,0 +1,132 @@
+===== UITest: 1. Cold launch =====
+  1. 05:36:32.133  [APP     ] AppDelegate            init
+  2. 05:36:33.100  [APP     ] AppDelegate            application(_:willFinishLaunchingWithOptions:)  (state=background)
+  3. 05:36:33.102  [APP     ] AppDelegate            application(_:didFinishLaunchingWithOptions:)  (state=background)
+  4. 05:36:33.162  [APP     ] AppDelegate            application(_:configurationForConnecting:options:)  (role=UIWindowSceneSessionRoleApplication)
+  5. 05:36:33.168  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation unknown → portrait)
+  6. 05:36:33.173  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+  7. 05:36:33.180  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+  8. 05:36:33.181  [SCENE   ] SceneDelegate          scene(_:willConnectTo:options:)  (activationState=unattached)
+  9. 05:36:33.207  [VC      ] ScreenA                init(nibName:bundle:)
+ 10. 05:36:33.238  [VC      ] ScreenA                willMove(toParent:)  (parent=UINavigationController)
+ 11. 05:36:33.292  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+ 12. 05:36:33.292  [SCENE   ] SceneDelegate          sceneWillEnterForeground(_:)  (activationState=unattached)
+ 13. 05:36:33.297  [APP     ] UIApplication          willEnterForegroundNotification  (state=inactive)
+ 14. 05:36:33.299  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+ 15. 05:36:33.302  [VC      ] ScreenA                loadView  (creates the root view)
+ 16. 05:36:33.303  [VC      ] ScreenA                viewDidLoad  (called ONCE per controller)
+ 17. 05:36:33.345  [VC      ] ScreenA                viewWillAppear(_:)  (animated=false)
+ 18. 05:36:33.362  [VC      ] ScreenA                viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 19. 05:36:33.364  [VC      ] ScreenA                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 20. 05:36:33.365  [VC      ] ScreenA                viewDidLayoutSubviews  (bounds=402x874)
+ 21. 05:36:33.572  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+ 22. 05:36:33.573  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+ 23. 05:36:33.573  [SCENE   ] SceneDelegate          sceneDidBecomeActive(_:)  (activationState=foregroundActive)
+ 24. 05:36:33.575  [APP     ] UIApplication          didBecomeActiveNotification  (state=active)
+ 25. 05:36:33.595  [VC      ] ScreenA                viewDidAppear(_:)  (animated=false)
+ 26. 05:36:33.595  [VC      ] ScreenA                didMove(toParent:)  (parent=UINavigationController)
+
+===== UITest: 2. Push ScreenB onto the navigation stack =====
+ 27. 05:36:38.086  [VC      ] ScreenB                init(nibName:bundle:)
+ 28. 05:36:38.139  [VC      ] ScreenB                willMove(toParent:)  (parent=UINavigationController)
+ 29. 05:36:38.143  [VC      ] ScreenB                loadView  (creates the root view)
+ 30. 05:36:38.144  [VC      ] ScreenB                viewDidLoad  (called ONCE per controller)
+ 31. 05:36:38.145  [VIEW    ] LifecycleView          init(frame:)
+ 32. 05:36:38.160  [VIEW    ] LifecycleView          willMove(toSuperview:)  (UIView)
+ 33. 05:36:38.161  [VIEW    ] LifecycleView          didMoveToSuperview  (added)
+ 34. 05:36:38.161  [VC      ] ScreenA                viewWillDisappear(_:)  (animated=true)
+ 35. 05:36:38.162  [VC      ] ScreenB                viewWillAppear(_:)  (animated=true)
+ 36. 05:36:38.174  [VIEW    ] LifecycleView          willMove(toWindow:)  (UIWindow (going on screen))
+ 37. 05:36:38.175  [VIEW    ] LifecycleView          didMoveToWindow  (on screen)
+ 38. 05:36:38.189  [VC      ] ScreenB                viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 39. 05:36:38.291  [VC      ] ScreenB                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 40. 05:36:38.292  [VC      ] ScreenB                viewDidLayoutSubviews  (bounds=402x874)
+ 41. 05:36:38.292  [VIEW    ] LifecycleView          layoutSubviews  (bounds=220x140)
+ 42. 05:36:38.295  [VIEW    ] LifecycleView          draw(_:)  (rect=220x140)
+ 43. 05:36:38.819  [VC      ] ScreenA                viewDidDisappear(_:)  (animated=true)
+ 44. 05:36:38.821  [VC      ] ScreenB                viewDidAppear(_:)  (animated=true)
+ 45. 05:36:38.822  [VC      ] ScreenB                didMove(toParent:)  (parent=UINavigationController)
+
+===== UITest: 3. Pop back to ScreenA (Back button) =====
+ 46. 05:36:41.351  [VC      ] ScreenB                willMove(toParent:)  (parent=nil (being removed))
+ 47. 05:36:41.354  [VC      ] ScreenB                viewWillDisappear(_:)  (animated=true)
+ 48. 05:36:41.355  [VC      ] ScreenA                viewWillAppear(_:)  (animated=true)
+ 49. 05:36:41.360  [VC      ] ScreenA                viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 50. 05:36:41.372  [VC      ] ScreenA                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 51. 05:36:41.372  [VC      ] ScreenA                viewDidLayoutSubviews  (bounds=402x874)
+ 52. 05:36:41.884  [VIEW    ] LifecycleView          willMove(toWindow:)  (nil (leaving the screen))
+ 53. 05:36:41.885  [VIEW    ] LifecycleView          didMoveToWindow  (off screen)
+ 54. 05:36:41.887  [VC      ] ScreenB                viewDidDisappear(_:)  (animated=true)
+ 55. 05:36:41.888  [VC      ] ScreenB                didMove(toParent:)  (parent=nil (removed))
+ 56. 05:36:41.889  [VC      ] ScreenA                viewDidAppear(_:)  (animated=true)
+ 57. 05:36:41.928  [VC      ] ScreenB                deinit  (controller freed from memory)
+ 58. 05:36:41.928  [VIEW    ] LifecycleView          willMove(toSuperview:)  (nil (being removed))
+ 59. 05:36:41.928  [VIEW    ] LifecycleView          didMoveToSuperview  (removed)
+ 60. 05:36:41.929  [VIEW    ] LifecycleView          deinit
+
+===== UITest: 4. Present a page sheet =====
+ 61. 05:36:45.069  [VC      ] Modal(sheet)           init(nibName:bundle:)
+ 62. 05:36:45.075  [VC      ] Modal(sheet)           loadView  (creates the root view)
+ 63. 05:36:45.076  [VC      ] Modal(sheet)           viewDidLoad  (called ONCE per controller)
+ 64. 05:36:45.101  [VC      ] Modal(sheet)           viewWillAppear(_:)  (animated=true)
+ 65. 05:36:45.105  [VC      ] Modal(sheet)           viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 66. 05:36:45.106  [VC      ] Modal(sheet)           viewWillLayoutSubviews  (first layout pass of this appearance)
+ 67. 05:36:45.107  [VC      ] Modal(sheet)           viewDidLayoutSubviews  (bounds=402x802)
+ 68. 05:36:45.688  [VC      ] Modal(sheet)           viewDidAppear(_:)  (animated=true)
+
+===== UITest: 5. Dismiss the page sheet =====
+ 69. 05:36:49.105  [VC      ] Modal(sheet)           viewWillDisappear(_:)  (animated=true)
+ 70. 05:36:49.645  [VC      ] Modal(sheet)           viewDidDisappear(_:)  (animated=true)
+ 71. 05:36:49.646  [VC      ] Modal(sheet)           deinit  (controller freed from memory)
+
+===== UITest: 6. Present full screen =====
+ 72. 05:36:51.587  [VC      ] Modal(fullScreen)      init(nibName:bundle:)
+ 73. 05:36:51.587  [VC      ] Modal(fullScreen)      loadView  (creates the root view)
+ 74. 05:36:51.588  [VC      ] Modal(fullScreen)      viewDidLoad  (called ONCE per controller)
+ 75. 05:36:51.593  [VC      ] ScreenA                viewWillDisappear(_:)  (animated=true)
+ 76. 05:36:51.593  [VC      ] Modal(fullScreen)      viewWillAppear(_:)  (animated=true)
+ 77. 05:36:51.595  [VC      ] Modal(fullScreen)      viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 78. 05:36:51.596  [VC      ] Modal(fullScreen)      viewWillLayoutSubviews  (first layout pass of this appearance)
+ 79. 05:36:51.597  [VC      ] Modal(fullScreen)      viewDidLayoutSubviews  (bounds=402x874)
+ 80. 05:36:52.122  [VC      ] Modal(fullScreen)      viewDidAppear(_:)  (animated=true)
+ 81. 05:36:52.123  [VC      ] ScreenA                viewDidDisappear(_:)  (animated=true)
+
+===== UITest: 7. Dismiss full screen =====
+ 82. 05:36:55.001  [VC      ] Modal(fullScreen)      viewWillDisappear(_:)  (animated=true)
+ 83. 05:36:55.002  [VC      ] ScreenA                viewWillAppear(_:)  (animated=true)
+ 84. 05:36:55.007  [VC      ] ScreenA                viewIsAppearing(_:)  (view is in the hierarchy with final size)
+ 85. 05:36:55.012  [VC      ] ScreenA                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 86. 05:36:55.013  [VC      ] ScreenA                viewDidLayoutSubviews  (bounds=402x874)
+ 87. 05:36:55.542  [VC      ] ScreenA                viewDidAppear(_:)  (animated=true)
+ 88. 05:36:55.543  [VC      ] Modal(fullScreen)      viewDidDisappear(_:)  (animated=true)
+ 89. 05:36:55.543  [VC      ] Modal(fullScreen)      deinit  (controller freed from memory)
+
+===== UITest: 8. Rotate to landscape =====
+ 90. 05:36:58.631  [VC      ] ScreenA                viewWillTransition(to:with:)  (new size=874x402)
+ 91. 05:36:58.640  [VC      ] ScreenA                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 92. 05:36:58.640  [VC      ] ScreenA                viewDidLayoutSubviews  (bounds=874x402)
+ 93. 05:36:58.653  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → landscapeRight)
+
+===== UITest: 9. Rotate back to portrait =====
+ 94. 05:37:01.456  [VC      ] ScreenA                viewWillTransition(to:with:)  (new size=402x874)
+ 95. 05:37:01.465  [VC      ] ScreenA                viewWillLayoutSubviews  (first layout pass of this appearance)
+ 96. 05:37:01.465  [VC      ] ScreenA                viewDidLayoutSubviews  (bounds=402x874)
+ 97. 05:37:01.474  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation landscapeRight → portrait)
+
+===== UITest: 10. Home button: app goes to the background =====
+ 98. 05:37:04.309  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+ 99. 05:37:04.311  [SCENE   ] SceneDelegate          sceneWillResignActive(_:)  (activationState=foregroundActive)
+100. 05:37:04.315  [APP     ] UIApplication          willResignActiveNotification  (state=active)
+101. 05:37:05.572  [SCENE   ] SceneDelegate          sceneDidEnterBackground(_:)  (activationState=background)
+102. 05:37:05.583  [APP     ] UIApplication          didEnterBackgroundNotification  (state=background)
+103. 05:37:05.769  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+104. 05:37:05.945  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+
+===== UITest: 11. App returns to the foreground =====
+105. 05:37:07.609  [SCENE   ] SceneDelegate          sceneWillEnterForeground(_:)  (activationState=background)
+106. 05:37:07.610  [APP     ] UIApplication          willEnterForegroundNotification  (state=background)
+107. 05:37:07.905  [SCENE   ] SceneDelegate          windowScene(_:didUpdate:interfaceOrientation:traitCollection:)  (orientation portrait → portrait)
+108. 05:37:07.906  [SCENE   ] SceneDelegate          sceneDidBecomeActive(_:)  (activationState=foregroundActive)
+109. 05:37:07.909  [APP     ] UIApplication          didBecomeActiveNotification  (state=active)
+
+===== UITest: 12. App is terminated (killed, as the system does) =====
