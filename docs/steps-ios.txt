@@ -1,16 +1,16 @@
-2026-12-09T06:13:38.666Z|STEP|UITest|1. Cold launch|
-2026-12-09T06:13:56.944Z|STEP|UITest|2. Push ScreenB onto the navigation stack (visit 1)|
-2026-12-09T06:14:09.423Z|STEP|UITest|3. Pop back to ScreenA (draft is saved in viewWillDisappear)|
-2026-12-09T06:14:12.931Z|STEP|UITest|3b. Push ScreenB again (draft restored in viewDidLoad, visit 2)|
-2026-12-09T06:14:17.207Z|STEP|UITest|3c. Pop back to ScreenA|
-2026-12-09T06:14:21.897Z|STEP|UITest|4. Present a page sheet|
-2026-12-09T06:14:27.285Z|STEP|UITest|5. Dismiss the page sheet|
-2026-12-09T06:14:30.277Z|STEP|UITest|6. Present full screen|
-2026-12-09T06:14:34.590Z|STEP|UITest|7. Dismiss full screen|
-2026-12-09T06:14:38.260Z|STEP|UITest|8. Rotate to landscape|
-2026-12-09T06:14:41.814Z|STEP|UITest|9. Rotate back to portrait|
-2026-12-09T06:14:44.518Z|STEP|UITest|10. Home button: app goes to the background|
-2026-12-09T06:14:48.057Z|STEP|UITest|11. App returns to the foreground|
-2026-12-09T06:14:52.308Z|STEP|UITest|12. App is terminated (killed, as the system does)|
-2026-12-09T06:14:54.883Z|STEP|UITest|13. Relaunch after the kill (data saved in sceneDidEnterBackground survived)|
-2026-12-09T06:15:05.717Z|STEP|UITest|14. End|
+2026-12-09T06:25:24.753Z|STEP|UITest|1. Cold launch|
+2026-12-09T06:25:37.029Z|STEP|UITest|2. Push ScreenB onto the navigation stack (visit 1)|
+2026-12-09T06:25:47.954Z|STEP|UITest|3. Pop back to ScreenA (draft is saved in viewWillDisappear)|
+2026-12-09T06:25:51.854Z|STEP|UITest|3b. Push ScreenB again (draft restored in viewDidLoad, visit 2)|
+2026-12-09T06:25:55.660Z|STEP|UITest|3c. Pop back to ScreenA|
+2026-12-09T06:25:59.616Z|STEP|UITest|4. Present a page sheet|
+2026-12-09T06:26:04.143Z|STEP|UITest|5. Dismiss the page sheet|
+2026-12-09T06:26:06.868Z|STEP|UITest|6. Present full screen|
+2026-12-09T06:26:11.187Z|STEP|UITest|7. Dismiss full screen|
+2026-12-09T06:26:15.017Z|STEP|UITest|8. Rotate to landscape|
+2026-12-09T06:26:18.406Z|STEP|UITest|9. Rotate back to portrait|
+2026-12-09T06:26:21.123Z|STEP|UITest|10. Home button: app goes to the background|
+2026-12-09T06:26:24.661Z|STEP|UITest|11. App returns to the foreground|
+2026-12-09T06:26:28.504Z|STEP|UITest|12. App is terminated (killed, as the system does)|
+2026-12-09T06:26:31.030Z|STEP|UITest|13. Relaunch after the kill (data saved in sceneDidEnterBackground survived)|
+2026-12-09T06:26:40.331Z|STEP|UITest|14. End|

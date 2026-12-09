@@ -351,7 +351,7 @@ Recorded evidence from the run:
 - **Refresh:** the visit counter went from #1 to #2, because `viewWillAppear` runs on every
   visit.
 - **Stopwatch:** it started only in `viewDidAppear`, roughly 0.5 s after `viewWillAppear`, once
-  the push animation had finished. It stopped in `viewWillDisappear`, at "stopped at 9s".
+  the push animation had finished. It stopped in `viewWillDisappear`, at "stopped at 7s".
 
 **App-level jobs (iOS), recorded:**
 
@@ -361,7 +361,7 @@ Recorded evidence from the run:
 | `scene(_:willConnectTo:options:)` | **Create the window and root screen** |
 | `sceneWillEnterForeground` | **Refresh data that may be stale** (login, feed) |
 | `sceneDidBecomeActive` | **Resume app-wide work** (session clock started) |
-| `sceneWillResignActive` | **Pause app-wide work** (`session clock stopped after 52s`) |
+| `sceneWillResignActive` | **Pause app-wide work** (`session clock stopped after 48s`) |
 | `sceneDidEnterBackground` | **Save user data** (`draft="Hello lifecycle", screenBVisits=2`) |
 | `viewWillTransition(to:with:)` (ScreenA) | **Adapt layout to new size**: buttons become horizontal in landscape |
 

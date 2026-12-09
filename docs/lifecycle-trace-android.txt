@@ -1,188 +1,188 @@
-2026-12-09T06:11:26.368Z|APP|Application|<init> (constructor)|process started
-2026-12-09T06:11:26.368Z|APP|Application|attachBaseContext|
-2026-12-09T06:11:26.412Z|APP|Application|onCreate|before any Activity is created
-2026-12-09T06:11:26.433Z|JOB|Application|One-time app setup|init SharedPreferences + app-foreground observer, launch #1
-2026-12-09T06:11:26.434Z|APP|ProcessLifecycleOwner|ON_CREATE|
-2026-12-09T06:11:26.565Z|STEP|Test|1. Cold launch of MainActivity|
-2026-12-09T06:11:26.886Z|ACTIVITY|MainActivity|onCreate|savedInstanceState=null (fresh start)
-2026-12-09T06:11:27.070Z|JOB|MainActivity|Build UI + one-time screen setup|first creation (savedInstanceState == null)
-2026-12-09T06:11:27.075Z|ACTIVITY|MainActivity|onStart|visible
-2026-12-09T06:11:27.083Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
-2026-12-09T06:11:27.084Z|APP|ProcessLifecycleOwner|ON_START|app came to the FOREGROUND
-2026-12-09T06:11:27.085Z|JOB|ProcessLifecycleOwner|Refresh app-wide data|e.g. re-check login, sync
-2026-12-09T06:11:27.086Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:27.097Z|APP|ProcessLifecycleOwner|ON_RESUME|app is interactive
-2026-12-09T06:11:27.105Z|ACTIVITY|MainActivity|onAttachedToWindow|
-2026-12-09T06:11:27.594Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:30.304Z|STEP|Test|2. App goes to the background (like pressing Home)|
-2026-12-09T06:11:30.315Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
-2026-12-09T06:11:30.316Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:30.340Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:31.016Z|APP|ProcessLifecycleOwner|ON_PAUSE|app lost focus
-2026-12-09T06:11:31.114Z|ACTIVITY|MainActivity|onStop|no longer visible
-2026-12-09T06:11:31.114Z|APP|ProcessLifecycleOwner|ON_STOP|app went to the BACKGROUND
-2026-12-09T06:11:31.115Z|JOB|ProcessLifecycleOwner|Save app data to disk (app may be killed next)|draft="", screenBVisits=0
-2026-12-09T06:11:31.115Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
-2026-12-09T06:11:31.127Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
-2026-12-09T06:11:33.167Z|STEP|Test|3. App returns to the foreground|
-2026-12-09T06:11:33.196Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
-2026-12-09T06:11:33.197Z|ACTIVITY|MainActivity|onStart|visible
-2026-12-09T06:11:33.200Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
-2026-12-09T06:11:33.201Z|APP|ProcessLifecycleOwner|ON_START|app came to the FOREGROUND
-2026-12-09T06:11:33.201Z|JOB|ProcessLifecycleOwner|Refresh app-wide data|e.g. re-check login, sync
-2026-12-09T06:11:33.202Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:33.204Z|APP|ProcessLifecycleOwner|ON_RESUME|app is interactive
-2026-12-09T06:11:33.327Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:34.862Z|STEP|Test|4. Configuration change (rotation): Activity destroyed and re-created|
-2026-12-09T06:11:34.864Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:34.866Z|ACTIVITY|MainActivity|onStop|no longer visible
-2026-12-09T06:11:34.867Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
-2026-12-09T06:11:34.867Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
-2026-12-09T06:11:34.868Z|ACTIVITY|MainActivity|onDestroy|isFinishing=false, isChangingConfigurations=true
-2026-12-09T06:11:34.869Z|JOB|MainActivity|Final cleanup|temporary destroy (rotation): keep shared state
-2026-12-09T06:11:34.880Z|ACTIVITY|MainActivity|onCreate|savedInstanceState=present (re-created)
-2026-12-09T06:11:34.898Z|JOB|MainActivity|Build UI again, skip one-time work|re-created after a configuration change; state comes from the Bundle
-2026-12-09T06:11:34.900Z|ACTIVITY|MainActivity|onStart|visible
-2026-12-09T06:11:34.901Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
-2026-12-09T06:11:34.902Z|ACTIVITY|MainActivity|onRestoreInstanceState|
-2026-12-09T06:11:34.903Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:34.909Z|ACTIVITY|MainActivity|onAttachedToWindow|
-2026-12-09T06:11:34.965Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:36.523Z|STEP|Test|5. Navigate MainActivity → ScreenBActivity (visit 1), type a draft|
-2026-12-09T06:11:36.799Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
-2026-12-09T06:11:36.800Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:36.909Z|ACTIVITY|ScreenBActivity|onCreate|savedInstanceState=null (fresh start)
-2026-12-09T06:11:36.944Z|ACTIVITY|ScreenBActivity|onStart|visible
-2026-12-09T06:11:36.948Z|FRAGMENT|LifecycleFragment|onAttach|attached to ScreenBActivity
-2026-12-09T06:11:36.948Z|FRAGMENT|LifecycleFragment|onCreate|savedInstanceState=null
-2026-12-09T06:11:36.954Z|FRAGMENT|LifecycleFragment|onCreateView|building the fragment's view
-2026-12-09T06:11:36.965Z|VIEW|LifecycleView|<init> (constructor)|
-2026-12-09T06:11:36.966Z|JOB|LifecycleView|Create paint objects once|never allocate inside onDraw
-2026-12-09T06:11:36.966Z|JOB|LifecycleFragment|Build the view hierarchy|labels, draft field, custom LifecycleView
-2026-12-09T06:11:36.966Z|FRAGMENT|LifecycleFragment|onViewCreated|
-2026-12-09T06:11:36.967Z|JOB|LifecycleFragment|Bind views + restore saved data|draft restored = "", stopwatch = 0s
-2026-12-09T06:11:36.971Z|FRAGMENT|LifecycleFragment|onViewStateRestored|
-2026-12-09T06:11:36.974Z|FRAGMENT|LifecycleFragment|onStart|
-2026-12-09T06:11:36.974Z|JOB|LifecycleFragment|Refresh data on every start|visit #1
-2026-12-09T06:11:36.977Z|ACTIVITY|ScreenBActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:36.977Z|FRAGMENT|LifecycleFragment|onResume|
-2026-12-09T06:11:36.978Z|JOB|LifecycleFragment|Start stopwatch|only while the screen is interactive
-2026-12-09T06:11:37.032Z|ACTIVITY|ScreenBActivity|onAttachedToWindow|
-2026-12-09T06:11:37.043Z|VIEW|LifecycleView|onAttachedToWindow|now part of a window
-2026-12-09T06:11:37.044Z|JOB|LifecycleView|Start pulse animation|view is now in a window
-2026-12-09T06:11:37.044Z|VIEW|LifecycleView|onWindowVisibilityChanged|VISIBLE
-2026-12-09T06:11:37.061Z|VIEW|LifecycleView|onMeasure|parent proposes a size
-2026-12-09T06:11:37.080Z|VIEW|LifecycleView|onSizeChanged|0x0 → 600x320
-2026-12-09T06:11:37.080Z|JOB|LifecycleView|Size-based geometry|corner radius = 20% of height = 64px
-2026-12-09T06:11:37.081Z|VIEW|LifecycleView|onLayout|changed=true
-2026-12-09T06:11:37.098Z|VIEW|LifecycleView|onDraw|first frame drawn
-2026-12-09T06:11:37.098Z|JOB|LifecycleView|Custom drawing|rounded box + title, using prepared objects
-2026-12-09T06:11:37.342Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:37.373Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:37.578Z|ACTIVITY|MainActivity|onStop|no longer visible
-2026-12-09T06:11:37.578Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
-2026-12-09T06:11:37.579Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
-2026-12-09T06:11:41.476Z|STEP|Test|6. Back from ScreenB to MainActivity (draft saved in onPause)|
-2026-12-09T06:11:41.499Z|ACTIVITY|ScreenBActivity|onPause|losing the foreground
-2026-12-09T06:11:41.499Z|FRAGMENT|LifecycleFragment|onPause|
-2026-12-09T06:11:41.499Z|JOB|LifecycleFragment|Stop stopwatch + save draft|stopped at 4s, draft saved = "Hello lifecycle"
-2026-12-09T06:11:41.508Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
-2026-12-09T06:11:41.509Z|ACTIVITY|MainActivity|onStart|visible
-2026-12-09T06:11:41.510Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
-2026-12-09T06:11:41.510Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:41.512Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:41.628Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:41.655Z|VIEW|LifecycleView|onWindowVisibilityChanged|GONE
-2026-12-09T06:11:41.698Z|ACTIVITY|ScreenBActivity|onStop|no longer visible
-2026-12-09T06:11:41.699Z|FRAGMENT|LifecycleFragment|onStop|
-2026-12-09T06:11:41.699Z|JOB|LifecycleFragment|Release heavy resources|would stop camera, sensors or location updates here
-2026-12-09T06:11:41.700Z|ACTIVITY|ScreenBActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
-2026-12-09T06:11:41.723Z|VIEW|LifecycleView|onDetachedFromWindow|removed from the window
-2026-12-09T06:11:41.723Z|JOB|LifecycleView|Cancel pulse animation|prevents a leak after the view is gone
-2026-12-09T06:11:41.723Z|FRAGMENT|LifecycleFragment|onDestroyView|view is torn down, Fragment object may live on
-2026-12-09T06:11:41.724Z|JOB|LifecycleFragment|Clear view references|avoid leaking the destroyed view
-2026-12-09T06:11:41.727Z|FRAGMENT|LifecycleFragment|onDestroy|
-2026-12-09T06:11:41.728Z|FRAGMENT|LifecycleFragment|onDetach|
-2026-12-09T06:11:44.309Z|STEP|Test|6b. Open ScreenB again (draft restored in onViewCreated, visit 2)|
-2026-12-09T06:11:44.364Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
-2026-12-09T06:11:44.364Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:44.426Z|ACTIVITY|ScreenBActivity|onCreate|savedInstanceState=null (fresh start)
-2026-12-09T06:11:44.445Z|ACTIVITY|ScreenBActivity|onStart|visible
-2026-12-09T06:11:44.446Z|FRAGMENT|LifecycleFragment|onAttach|attached to ScreenBActivity
-2026-12-09T06:11:44.446Z|FRAGMENT|LifecycleFragment|onCreate|savedInstanceState=null
-2026-12-09T06:11:44.447Z|FRAGMENT|LifecycleFragment|onCreateView|building the fragment's view
-2026-12-09T06:11:44.450Z|VIEW|LifecycleView|<init> (constructor)|
-2026-12-09T06:11:44.450Z|JOB|LifecycleView|Create paint objects once|never allocate inside onDraw
-2026-12-09T06:11:44.450Z|JOB|LifecycleFragment|Build the view hierarchy|labels, draft field, custom LifecycleView
-2026-12-09T06:11:44.450Z|FRAGMENT|LifecycleFragment|onViewCreated|
-2026-12-09T06:11:44.451Z|JOB|LifecycleFragment|Bind views + restore saved data|draft restored = "Hello lifecycle", stopwatch = 0s
-2026-12-09T06:11:44.452Z|FRAGMENT|LifecycleFragment|onViewStateRestored|
-2026-12-09T06:11:44.452Z|FRAGMENT|LifecycleFragment|onStart|
-2026-12-09T06:11:44.453Z|JOB|LifecycleFragment|Refresh data on every start|visit #2
-2026-12-09T06:11:44.454Z|ACTIVITY|ScreenBActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:44.454Z|FRAGMENT|LifecycleFragment|onResume|
-2026-12-09T06:11:44.454Z|JOB|LifecycleFragment|Start stopwatch|only while the screen is interactive
-2026-12-09T06:11:44.459Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:44.474Z|ACTIVITY|ScreenBActivity|onAttachedToWindow|
-2026-12-09T06:11:44.481Z|VIEW|LifecycleView|onAttachedToWindow|now part of a window
-2026-12-09T06:11:44.482Z|JOB|LifecycleView|Start pulse animation|view is now in a window
-2026-12-09T06:11:44.482Z|VIEW|LifecycleView|onWindowVisibilityChanged|VISIBLE
-2026-12-09T06:11:44.489Z|VIEW|LifecycleView|onMeasure|parent proposes a size
-2026-12-09T06:11:44.512Z|VIEW|LifecycleView|onSizeChanged|0x0 → 600x320
-2026-12-09T06:11:44.512Z|JOB|LifecycleView|Size-based geometry|corner radius = 20% of height = 64px
-2026-12-09T06:11:44.512Z|VIEW|LifecycleView|onLayout|changed=true
-2026-12-09T06:11:44.549Z|VIEW|LifecycleView|onDraw|first frame drawn
-2026-12-09T06:11:44.549Z|JOB|LifecycleView|Custom drawing|rounded box + title, using prepared objects
-2026-12-09T06:11:44.598Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:44.710Z|ACTIVITY|MainActivity|onStop|no longer visible
-2026-12-09T06:11:44.711Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
-2026-12-09T06:11:44.713Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
-2026-12-09T06:11:47.067Z|STEP|Test|6c. Back to MainActivity|
-2026-12-09T06:11:47.079Z|ACTIVITY|ScreenBActivity|onPause|losing the foreground
-2026-12-09T06:11:47.079Z|FRAGMENT|LifecycleFragment|onPause|
-2026-12-09T06:11:47.080Z|JOB|LifecycleFragment|Stop stopwatch + save draft|stopped at 2s, draft saved = "Hello lifecycle"
-2026-12-09T06:11:47.097Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
-2026-12-09T06:11:47.100Z|ACTIVITY|MainActivity|onStart|visible
-2026-12-09T06:11:47.101Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
-2026-12-09T06:11:47.103Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:47.106Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:47.201Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:47.241Z|VIEW|LifecycleView|onWindowVisibilityChanged|GONE
-2026-12-09T06:11:47.285Z|ACTIVITY|ScreenBActivity|onStop|no longer visible
-2026-12-09T06:11:47.288Z|FRAGMENT|LifecycleFragment|onStop|
-2026-12-09T06:11:47.289Z|JOB|LifecycleFragment|Release heavy resources|would stop camera, sensors or location updates here
-2026-12-09T06:11:47.291Z|ACTIVITY|ScreenBActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
-2026-12-09T06:11:47.292Z|VIEW|LifecycleView|onDetachedFromWindow|removed from the window
-2026-12-09T06:11:47.293Z|JOB|LifecycleView|Cancel pulse animation|prevents a leak after the view is gone
-2026-12-09T06:11:47.293Z|FRAGMENT|LifecycleFragment|onDestroyView|view is torn down, Fragment object may live on
-2026-12-09T06:11:47.293Z|JOB|LifecycleFragment|Clear view references|avoid leaking the destroyed view
-2026-12-09T06:11:47.294Z|FRAGMENT|LifecycleFragment|onDestroy|
-2026-12-09T06:11:47.294Z|FRAGMENT|LifecycleFragment|onDetach|
-2026-12-09T06:11:49.899Z|STEP|Test|7. Open dialog-themed Activity (MainActivity stays partly visible)|
-2026-12-09T06:11:49.963Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
-2026-12-09T06:11:49.963Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:49.983Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:50.019Z|ACTIVITY|DialogActivity|onCreate|savedInstanceState=null (fresh start)
-2026-12-09T06:11:50.051Z|ACTIVITY|DialogActivity|onStart|visible
-2026-12-09T06:11:50.053Z|ACTIVITY|DialogActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:50.073Z|ACTIVITY|DialogActivity|onAttachedToWindow|
-2026-12-09T06:11:50.131Z|ACTIVITY|DialogActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:52.749Z|STEP|Test|8. Close the dialog Activity|
-2026-12-09T06:11:52.761Z|ACTIVITY|DialogActivity|onPause|losing the foreground
-2026-12-09T06:11:52.767Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
-2026-12-09T06:11:52.781Z|ACTIVITY|DialogActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:52.781Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
-2026-12-09T06:11:52.846Z|ACTIVITY|DialogActivity|onStop|no longer visible
-2026-12-09T06:11:52.848Z|ACTIVITY|DialogActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
-2026-12-09T06:11:55.193Z|STEP|Test|9. Finish: MainActivity is closed and destroyed|
-2026-12-09T06:11:55.200Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
-2026-12-09T06:11:55.200Z|ACTIVITY|MainActivity|onPause|losing the foreground
-2026-12-09T06:11:55.266Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
-2026-12-09T06:11:55.399Z|ACTIVITY|MainActivity|onStop|no longer visible
-2026-12-09T06:11:55.400Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
-2026-12-09T06:11:55.525Z|ACTIVITY|MainActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
-2026-12-09T06:11:55.526Z|JOB|MainActivity|Final cleanup|real exit (isFinishing=true): release everything
-2026-12-09T06:11:55.903Z|APP|ProcessLifecycleOwner|ON_PAUSE|app lost focus
-2026-12-09T06:11:55.904Z|APP|ProcessLifecycleOwner|ON_STOP|app went to the BACKGROUND
-2026-12-09T06:11:55.904Z|JOB|ProcessLifecycleOwner|Save app data to disk (app may be killed next)|draft="Hello lifecycle", screenBVisits=2
-2026-12-09T06:11:57.743Z|STEP|Test|END of scenarios|
+2026-12-09T06:19:10.631Z|APP|Application|<init> (constructor)|process started
+2026-12-09T06:19:10.632Z|APP|Application|attachBaseContext|
+2026-12-09T06:19:10.675Z|APP|Application|onCreate|before any Activity is created
+2026-12-09T06:19:10.692Z|JOB|Application|One-time app setup|init SharedPreferences + app-foreground observer, launch #1
+2026-12-09T06:19:10.692Z|APP|ProcessLifecycleOwner|ON_CREATE|
+2026-12-09T06:19:10.794Z|STEP|Test|1. Cold launch of MainActivity|
+2026-12-09T06:19:11.088Z|ACTIVITY|MainActivity|onCreate|savedInstanceState=null (fresh start)
+2026-12-09T06:19:11.303Z|JOB|MainActivity|Build UI + one-time screen setup|first creation (savedInstanceState == null)
+2026-12-09T06:19:11.307Z|ACTIVITY|MainActivity|onStart|visible
+2026-12-09T06:19:11.314Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
+2026-12-09T06:19:11.315Z|APP|ProcessLifecycleOwner|ON_START|app came to the FOREGROUND
+2026-12-09T06:19:11.315Z|JOB|ProcessLifecycleOwner|Refresh app-wide data|e.g. re-check login, sync
+2026-12-09T06:19:11.317Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:11.324Z|APP|ProcessLifecycleOwner|ON_RESUME|app is interactive
+2026-12-09T06:19:11.331Z|ACTIVITY|MainActivity|onAttachedToWindow|
+2026-12-09T06:19:11.741Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:14.337Z|STEP|Test|2. App goes to the background (like pressing Home)|
+2026-12-09T06:19:14.357Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
+2026-12-09T06:19:14.357Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:14.379Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:14.927Z|ACTIVITY|MainActivity|onStop|no longer visible
+2026-12-09T06:19:14.927Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
+2026-12-09T06:19:14.964Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
+2026-12-09T06:19:15.070Z|APP|ProcessLifecycleOwner|ON_PAUSE|app lost focus
+2026-12-09T06:19:15.070Z|APP|ProcessLifecycleOwner|ON_STOP|app went to the BACKGROUND
+2026-12-09T06:19:15.071Z|JOB|ProcessLifecycleOwner|Save app data to disk (app may be killed next)|draft="", screenBVisits=0
+2026-12-09T06:19:16.989Z|STEP|Test|3. App returns to the foreground|
+2026-12-09T06:19:17.039Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
+2026-12-09T06:19:17.042Z|ACTIVITY|MainActivity|onStart|visible
+2026-12-09T06:19:17.043Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
+2026-12-09T06:19:17.044Z|APP|ProcessLifecycleOwner|ON_START|app came to the FOREGROUND
+2026-12-09T06:19:17.044Z|JOB|ProcessLifecycleOwner|Refresh app-wide data|e.g. re-check login, sync
+2026-12-09T06:19:17.044Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:17.051Z|APP|ProcessLifecycleOwner|ON_RESUME|app is interactive
+2026-12-09T06:19:17.138Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:18.668Z|STEP|Test|4. Configuration change (rotation): Activity destroyed and re-created|
+2026-12-09T06:19:18.671Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:18.673Z|ACTIVITY|MainActivity|onStop|no longer visible
+2026-12-09T06:19:18.674Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
+2026-12-09T06:19:18.674Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
+2026-12-09T06:19:18.675Z|ACTIVITY|MainActivity|onDestroy|isFinishing=false, isChangingConfigurations=true
+2026-12-09T06:19:18.676Z|JOB|MainActivity|Final cleanup|temporary destroy (rotation): keep shared state
+2026-12-09T06:19:18.687Z|ACTIVITY|MainActivity|onCreate|savedInstanceState=present (re-created)
+2026-12-09T06:19:18.701Z|JOB|MainActivity|Build UI again, skip one-time work|re-created after a configuration change; state comes from the Bundle
+2026-12-09T06:19:18.703Z|ACTIVITY|MainActivity|onStart|visible
+2026-12-09T06:19:18.704Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
+2026-12-09T06:19:18.704Z|ACTIVITY|MainActivity|onRestoreInstanceState|
+2026-12-09T06:19:18.705Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:18.710Z|ACTIVITY|MainActivity|onAttachedToWindow|
+2026-12-09T06:19:18.770Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:20.351Z|STEP|Test|5. Navigate MainActivity → ScreenBActivity (visit 1), type a draft|
+2026-12-09T06:19:20.566Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
+2026-12-09T06:19:20.567Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:20.644Z|ACTIVITY|ScreenBActivity|onCreate|savedInstanceState=null (fresh start)
+2026-12-09T06:19:20.668Z|ACTIVITY|ScreenBActivity|onStart|visible
+2026-12-09T06:19:20.671Z|FRAGMENT|LifecycleFragment|onAttach|attached to ScreenBActivity
+2026-12-09T06:19:20.671Z|FRAGMENT|LifecycleFragment|onCreate|savedInstanceState=null
+2026-12-09T06:19:20.677Z|FRAGMENT|LifecycleFragment|onCreateView|building the fragment's view
+2026-12-09T06:19:20.692Z|VIEW|LifecycleView|<init> (constructor)|
+2026-12-09T06:19:20.692Z|JOB|LifecycleView|Create paint objects once|never allocate inside onDraw
+2026-12-09T06:19:20.692Z|JOB|LifecycleFragment|Build the view hierarchy|labels, draft field, custom LifecycleView
+2026-12-09T06:19:20.693Z|FRAGMENT|LifecycleFragment|onViewCreated|
+2026-12-09T06:19:20.693Z|JOB|LifecycleFragment|Bind views + restore saved data|draft restored = "", stopwatch = 0s
+2026-12-09T06:19:20.696Z|FRAGMENT|LifecycleFragment|onViewStateRestored|
+2026-12-09T06:19:20.699Z|FRAGMENT|LifecycleFragment|onStart|
+2026-12-09T06:19:20.699Z|JOB|LifecycleFragment|Refresh data on every start|visit #1
+2026-12-09T06:19:20.700Z|ACTIVITY|ScreenBActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:20.701Z|FRAGMENT|LifecycleFragment|onResume|
+2026-12-09T06:19:20.701Z|JOB|LifecycleFragment|Start stopwatch|only while the screen is interactive
+2026-12-09T06:19:20.705Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:20.720Z|ACTIVITY|ScreenBActivity|onAttachedToWindow|
+2026-12-09T06:19:20.727Z|VIEW|LifecycleView|onAttachedToWindow|now part of a window
+2026-12-09T06:19:20.732Z|JOB|LifecycleView|Start pulse animation|view is now in a window
+2026-12-09T06:19:20.732Z|VIEW|LifecycleView|onWindowVisibilityChanged|VISIBLE
+2026-12-09T06:19:20.735Z|VIEW|LifecycleView|onMeasure|parent proposes a size
+2026-12-09T06:19:20.752Z|VIEW|LifecycleView|onSizeChanged|0x0 → 600x320
+2026-12-09T06:19:20.753Z|JOB|LifecycleView|Size-based geometry|corner radius = 20% of height = 64px
+2026-12-09T06:19:20.753Z|VIEW|LifecycleView|onLayout|changed=true
+2026-12-09T06:19:20.779Z|VIEW|LifecycleView|onDraw|first frame drawn
+2026-12-09T06:19:20.780Z|JOB|LifecycleView|Custom drawing|rounded box + title, using prepared objects
+2026-12-09T06:19:21.078Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:21.244Z|ACTIVITY|MainActivity|onStop|no longer visible
+2026-12-09T06:19:21.245Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
+2026-12-09T06:19:21.246Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
+2026-12-09T06:19:25.125Z|STEP|Test|6. Back from ScreenB to MainActivity (draft saved in onPause)|
+2026-12-09T06:19:25.143Z|ACTIVITY|ScreenBActivity|onPause|losing the foreground
+2026-12-09T06:19:25.144Z|FRAGMENT|LifecycleFragment|onPause|
+2026-12-09T06:19:25.144Z|JOB|LifecycleFragment|Stop stopwatch + save draft|stopped at 4s, draft saved = "Hello lifecycle"
+2026-12-09T06:19:25.176Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
+2026-12-09T06:19:25.177Z|ACTIVITY|MainActivity|onStart|visible
+2026-12-09T06:19:25.178Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
+2026-12-09T06:19:25.179Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:25.186Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:25.269Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:25.295Z|VIEW|LifecycleView|onWindowVisibilityChanged|GONE
+2026-12-09T06:19:25.342Z|ACTIVITY|ScreenBActivity|onStop|no longer visible
+2026-12-09T06:19:25.345Z|FRAGMENT|LifecycleFragment|onStop|
+2026-12-09T06:19:25.345Z|JOB|LifecycleFragment|Release heavy resources|would stop camera, sensors or location updates here
+2026-12-09T06:19:25.347Z|ACTIVITY|ScreenBActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
+2026-12-09T06:19:25.353Z|VIEW|LifecycleView|onDetachedFromWindow|removed from the window
+2026-12-09T06:19:25.353Z|JOB|LifecycleView|Cancel pulse animation|prevents a leak after the view is gone
+2026-12-09T06:19:25.353Z|FRAGMENT|LifecycleFragment|onDestroyView|view is torn down, Fragment object may live on
+2026-12-09T06:19:25.353Z|JOB|LifecycleFragment|Clear view references|avoid leaking the destroyed view
+2026-12-09T06:19:25.356Z|FRAGMENT|LifecycleFragment|onDestroy|
+2026-12-09T06:19:25.357Z|FRAGMENT|LifecycleFragment|onDetach|
+2026-12-09T06:19:28.000Z|STEP|Test|6b. Open ScreenB again (draft restored in onViewCreated, visit 2)|
+2026-12-09T06:19:28.056Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
+2026-12-09T06:19:28.057Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:28.108Z|ACTIVITY|ScreenBActivity|onCreate|savedInstanceState=null (fresh start)
+2026-12-09T06:19:28.128Z|ACTIVITY|ScreenBActivity|onStart|visible
+2026-12-09T06:19:28.129Z|FRAGMENT|LifecycleFragment|onAttach|attached to ScreenBActivity
+2026-12-09T06:19:28.129Z|FRAGMENT|LifecycleFragment|onCreate|savedInstanceState=null
+2026-12-09T06:19:28.129Z|FRAGMENT|LifecycleFragment|onCreateView|building the fragment's view
+2026-12-09T06:19:28.136Z|VIEW|LifecycleView|<init> (constructor)|
+2026-12-09T06:19:28.137Z|JOB|LifecycleView|Create paint objects once|never allocate inside onDraw
+2026-12-09T06:19:28.137Z|JOB|LifecycleFragment|Build the view hierarchy|labels, draft field, custom LifecycleView
+2026-12-09T06:19:28.137Z|FRAGMENT|LifecycleFragment|onViewCreated|
+2026-12-09T06:19:28.137Z|JOB|LifecycleFragment|Bind views + restore saved data|draft restored = "Hello lifecycle", stopwatch = 0s
+2026-12-09T06:19:28.138Z|FRAGMENT|LifecycleFragment|onViewStateRestored|
+2026-12-09T06:19:28.138Z|FRAGMENT|LifecycleFragment|onStart|
+2026-12-09T06:19:28.139Z|JOB|LifecycleFragment|Refresh data on every start|visit #2
+2026-12-09T06:19:28.141Z|ACTIVITY|ScreenBActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:28.141Z|FRAGMENT|LifecycleFragment|onResume|
+2026-12-09T06:19:28.142Z|JOB|LifecycleFragment|Start stopwatch|only while the screen is interactive
+2026-12-09T06:19:28.147Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:28.148Z|ACTIVITY|ScreenBActivity|onAttachedToWindow|
+2026-12-09T06:19:28.155Z|VIEW|LifecycleView|onAttachedToWindow|now part of a window
+2026-12-09T06:19:28.155Z|JOB|LifecycleView|Start pulse animation|view is now in a window
+2026-12-09T06:19:28.156Z|VIEW|LifecycleView|onWindowVisibilityChanged|VISIBLE
+2026-12-09T06:19:28.159Z|VIEW|LifecycleView|onMeasure|parent proposes a size
+2026-12-09T06:19:28.195Z|VIEW|LifecycleView|onSizeChanged|0x0 → 600x320
+2026-12-09T06:19:28.196Z|JOB|LifecycleView|Size-based geometry|corner radius = 20% of height = 64px
+2026-12-09T06:19:28.196Z|VIEW|LifecycleView|onLayout|changed=true
+2026-12-09T06:19:28.201Z|VIEW|LifecycleView|onDraw|first frame drawn
+2026-12-09T06:19:28.201Z|JOB|LifecycleView|Custom drawing|rounded box + title, using prepared objects
+2026-12-09T06:19:28.228Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:28.355Z|ACTIVITY|MainActivity|onStop|no longer visible
+2026-12-09T06:19:28.355Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
+2026-12-09T06:19:28.359Z|ACTIVITY|MainActivity|onSaveInstanceState|saving UI state
+2026-12-09T06:19:30.676Z|STEP|Test|6c. Back to MainActivity|
+2026-12-09T06:19:30.687Z|ACTIVITY|ScreenBActivity|onPause|losing the foreground
+2026-12-09T06:19:30.687Z|FRAGMENT|LifecycleFragment|onPause|
+2026-12-09T06:19:30.687Z|JOB|LifecycleFragment|Stop stopwatch + save draft|stopped at 2s, draft saved = "Hello lifecycle"
+2026-12-09T06:19:30.691Z|ACTIVITY|MainActivity|onRestart|coming back from stopped
+2026-12-09T06:19:30.692Z|ACTIVITY|MainActivity|onStart|visible
+2026-12-09T06:19:30.692Z|JOB|MainActivity|Register log listener + refresh list|visible from now on
+2026-12-09T06:19:30.692Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:30.758Z|ACTIVITY|ScreenBActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:30.761Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:30.797Z|VIEW|LifecycleView|onWindowVisibilityChanged|GONE
+2026-12-09T06:19:30.849Z|ACTIVITY|ScreenBActivity|onStop|no longer visible
+2026-12-09T06:19:30.849Z|FRAGMENT|LifecycleFragment|onStop|
+2026-12-09T06:19:30.850Z|JOB|LifecycleFragment|Release heavy resources|would stop camera, sensors or location updates here
+2026-12-09T06:19:30.851Z|ACTIVITY|ScreenBActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
+2026-12-09T06:19:30.851Z|VIEW|LifecycleView|onDetachedFromWindow|removed from the window
+2026-12-09T06:19:30.852Z|JOB|LifecycleView|Cancel pulse animation|prevents a leak after the view is gone
+2026-12-09T06:19:30.852Z|FRAGMENT|LifecycleFragment|onDestroyView|view is torn down, Fragment object may live on
+2026-12-09T06:19:30.852Z|JOB|LifecycleFragment|Clear view references|avoid leaking the destroyed view
+2026-12-09T06:19:30.852Z|FRAGMENT|LifecycleFragment|onDestroy|
+2026-12-09T06:19:30.853Z|FRAGMENT|LifecycleFragment|onDetach|
+2026-12-09T06:19:33.445Z|STEP|Test|7. Open dialog-themed Activity (MainActivity stays partly visible)|
+2026-12-09T06:19:33.504Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
+2026-12-09T06:19:33.505Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:33.552Z|ACTIVITY|DialogActivity|onCreate|savedInstanceState=null (fresh start)
+2026-12-09T06:19:33.572Z|ACTIVITY|DialogActivity|onStart|visible
+2026-12-09T06:19:33.573Z|ACTIVITY|DialogActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:33.578Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:33.587Z|ACTIVITY|DialogActivity|onAttachedToWindow|
+2026-12-09T06:19:33.648Z|ACTIVITY|DialogActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:36.044Z|STEP|Test|8. Close the dialog Activity|
+2026-12-09T06:19:36.056Z|ACTIVITY|DialogActivity|onPause|losing the foreground
+2026-12-09T06:19:36.065Z|ACTIVITY|MainActivity|onResume|in the foreground, interactive
+2026-12-09T06:19:36.094Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=true
+2026-12-09T06:19:36.104Z|ACTIVITY|DialogActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:36.125Z|ACTIVITY|DialogActivity|onStop|no longer visible
+2026-12-09T06:19:36.126Z|ACTIVITY|DialogActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
+2026-12-09T06:19:38.397Z|STEP|Test|9. Finish: MainActivity is closed and destroyed|
+2026-12-09T06:19:38.404Z|ACTIVITY|MainActivity|onUserLeaveHint|user-initiated leave: Home, or starting another Activity
+2026-12-09T06:19:38.405Z|ACTIVITY|MainActivity|onPause|losing the foreground
+2026-12-09T06:19:38.427Z|ACTIVITY|MainActivity|onWindowFocusChanged|hasFocus=false
+2026-12-09T06:19:38.612Z|ACTIVITY|MainActivity|onStop|no longer visible
+2026-12-09T06:19:38.613Z|JOB|MainActivity|Unregister log listener|no UI updates while hidden
+2026-12-09T06:19:38.621Z|ACTIVITY|MainActivity|onDestroy|isFinishing=true, isChangingConfigurations=false
+2026-12-09T06:19:38.621Z|JOB|MainActivity|Final cleanup|real exit (isFinishing=true): release everything
+2026-12-09T06:19:39.105Z|APP|ProcessLifecycleOwner|ON_PAUSE|app lost focus
+2026-12-09T06:19:39.105Z|APP|ProcessLifecycleOwner|ON_STOP|app went to the BACKGROUND
+2026-12-09T06:19:39.106Z|JOB|ProcessLifecycleOwner|Save app data to disk (app may be killed next)|draft="Hello lifecycle", screenBVisits=2
+2026-12-09T06:19:40.719Z|STEP|Test|END of scenarios|
