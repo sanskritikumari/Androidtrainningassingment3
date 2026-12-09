@@ -135,6 +135,7 @@ final class ScreenBViewController: LoggingViewController, UITextFieldDelegate {
     private let stopwatchLabel = UILabel()
     private let draftField = UITextField()
     private let box = LifecycleView(frame: .zero)
+    private let content = UIStackView()
     private var timer: Timer?
     private var seconds = 0
     private let jobLog = LifecycleLog.shared
@@ -143,7 +144,7 @@ final class ScreenBViewController: LoggingViewController, UITextFieldDelegate {
 
     deinit {
         timer?.invalidate()
-        LifecycleLog.shared.log(.job, "ScreenB", "Final cleanup", "deinit: timer invalidated, nothing left retained")
+        LifecycleLog.shared.log(.job, logName, "Final cleanup", "deinit: timer invalidated, nothing left retained")
     }
 
     override func viewDidLoad() {
@@ -165,7 +166,8 @@ final class ScreenBViewController: LoggingViewController, UITextFieldDelegate {
         draftField.returnKeyType = .done
         draftField.delegate = self
 
-        let stack = UIStackView(arrangedSubviews: [visitLabel, stopwatchLabel, draftField, box])
+        let stack = content
+        [visitLabel, stopwatchLabel, draftField, box].forEach(stack.addArrangedSubview)
         stack.axis = .vertical
         stack.spacing = 16
         stack.alignment = .center
@@ -197,6 +199,10 @@ final class ScreenBViewController: LoggingViewController, UITextFieldDelegate {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        // viewDidLayoutSubviews guarantees frames for the ROOT view's direct subviews only.
+        // The label lives inside a stack view, which lays out its own children in ITS
+        // layoutSubviews (later). Lay the container out first, then read the size.
+        content.layoutIfNeeded()
         stopwatchLabel.layer.cornerRadius = stopwatchLabel.bounds.height / 2
         jobLog.logOnce(.job, logName, "Size-based layout",
                        "stopwatch corner radius = height/2 = \(Int(stopwatchLabel.bounds.height / 2))")
