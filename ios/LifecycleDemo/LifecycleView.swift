@@ -13,7 +13,6 @@ final class LifecycleView: UIView {
         super.init(frame: frame)
         log.log(.view, name, "init(frame:)")
         backgroundColor = .systemTeal
-        layer.cornerRadius = 16
         contentMode = .redraw
         isAccessibilityElement = true
         accessibilityLabel = "LifecycleView"
@@ -45,15 +44,33 @@ final class LifecycleView: UIView {
     override func didMoveToWindow() {
         log.log(.view, name, "didMoveToWindow", window == nil ? "off screen" : "on screen")
         super.didMoveToWindow()
+        // JOB: start work that needs the view to be on screen; stop it when it leaves.
+        if window != nil {
+            let pulse = CABasicAnimation(keyPath: "opacity")
+            pulse.fromValue = 1.0
+            pulse.toValue = 0.6
+            pulse.duration = 0.8
+            pulse.autoreverses = true
+            pulse.repeatCount = .infinity
+            layer.add(pulse, forKey: "pulse")
+            log.log(.job, name, "Start pulse animation", "view is now in a window")
+        } else {
+            layer.removeAnimation(forKey: "pulse")
+            log.log(.job, name, "Stop pulse animation", "view left the window")
+        }
     }
 
     override func layoutSubviews() {
         log.logOnce(.view, name, "layoutSubviews", "bounds=\(Int(bounds.width))x\(Int(bounds.height))")
         super.layoutSubviews()
+        // JOB: size-dependent geometry, because the final size is known only here.
+        layer.cornerRadius = bounds.height * 0.2
+        log.logOnce(.job, name, "Size-based geometry", "cornerRadius = 20% of height = \(Int(bounds.height * 0.2))")
     }
 
     override func draw(_ rect: CGRect) {
         log.logOnce(.view, name, "draw(_:)", "rect=\(Int(rect.width))x\(Int(rect.height))")
+        log.logOnce(.job, name, "Custom drawing", "draw the title text with Core Graphics")
         let text = "LifecycleView" as NSString
         let attrs: [NSAttributedString.Key: Any] = [
             .font: UIFont.boldSystemFont(ofSize: 20), .foregroundColor: UIColor.white

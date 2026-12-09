@@ -29,7 +29,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         log.log(.app, "AppDelegate", "application(_:didFinishLaunchingWithOptions:)",
                 "state=\(application.applicationState.name)")
+        // JOB: one-time, app-wide setup belongs here (analytics, crash reporting, DI, defaults)
         observeApplicationNotifications()
+        AppData.shared.launchCount += 1
+        log.log(.job, "AppDelegate", "One-time app setup",
+                "register notification observers, count launch #\(AppData.shared.launchCount)")
         return true
     }
 

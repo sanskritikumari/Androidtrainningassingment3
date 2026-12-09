@@ -53,13 +53,31 @@ final class LifecycleUITests: XCTestCase {
         pause()
         shot("01_launch")
 
-        step("2. Push ScreenB onto the navigation stack")
+        step("2. Push ScreenB onto the navigation stack (visit 1)")
         app.buttons["Push Screen B"].tap()
         XCTAssertTrue(app.navigationBars["Screen B"].waitForExistence(timeout: 10))
-        pause()
+        XCTAssertTrue(app.staticTexts["visitLabel"].label.hasPrefix("Visit #1"))
+        let field = app.textFields["draftField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Hello lifecycle\n")
+        pause(2.5)                       // let the stopwatch tick
         shot("02_screen_b")
 
-        step("3. Pop back to ScreenA (Back button)")
+        step("3. Pop back to ScreenA (draft is saved in viewWillDisappear)")
+        app.navigationBars["Screen B"].buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Push Screen B"].waitForExistence(timeout: 10))
+        pause()
+
+        step("3b. Push ScreenB again (draft restored in viewDidLoad, visit 2)")
+        app.buttons["Push Screen B"].tap()
+        XCTAssertTrue(app.navigationBars["Screen B"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["draftField"].value as? String, "Hello lifecycle")
+        XCTAssertTrue(app.staticTexts["visitLabel"].label.hasPrefix("Visit #2"))
+        pause()
+        shot("02b_screen_b_restored")
+
+        step("3c. Pop back to ScreenA")
         app.navigationBars["Screen B"].buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["Push Screen B"].waitForExistence(timeout: 10))
         pause()
@@ -107,5 +125,19 @@ final class LifecycleUITests: XCTestCase {
         step("12. App is terminated (killed, as the system does)")
         app.terminate()
         pause()
+
+        step("13. Relaunch after the kill (data saved in sceneDidEnterBackground survived)")
+        app.launchArguments = []          // keep the trace file: append to it
+        app.launch()
+        XCTAssertTrue(app.buttons["Push Screen B"].waitForExistence(timeout: 15))
+        app.buttons["Push Screen B"].tap()
+        XCTAssertTrue(app.navigationBars["Screen B"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["draftField"].value as? String, "Hello lifecycle")
+        XCTAssertTrue(app.staticTexts["visitLabel"].label.hasPrefix("Visit #3"))
+        pause()
+        shot("07_after_relaunch")
+
+        step("14. End")
+        app.terminate()
     }
 }

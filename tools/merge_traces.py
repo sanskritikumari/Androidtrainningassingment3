@@ -33,6 +33,12 @@ def main():
             rendered.append(f"===== {source}: {event} =====")
             continue
         n += 1
+        if layer == "JOB":
+            text = f"{n:3}. {ts[11:23]}     ↳ JOB  {source}: {event}"
+            if detail:
+                text += f"  ({detail})"
+            rendered.append(text)
+            continue
         text = f"{n:3}. {ts[11:23]}  [{layer:<8}] {source:<22} {event}"
         if detail:
             text += f"  ({detail})"

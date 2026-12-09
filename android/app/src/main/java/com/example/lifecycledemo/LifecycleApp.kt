@@ -30,6 +30,12 @@ class LifecycleApp : Application() {
         super.onCreate()
         LifecycleLog.init(this)
 
+        // JOB (Application.onCreate): one-time, app-wide setup before any screen exists.
+        AppData.init(this)
+        AppData.launchCount += 1
+        LifecycleLog.job("Application", "One-time app setup",
+            "init SharedPreferences + app-foreground observer, launch #${AppData.launchCount}")
+
         ProcessLifecycleOwner.get().lifecycle.addObserver(LifecycleEventObserver { _, event ->
             val meaning = when (event) {
                 Lifecycle.Event.ON_START -> "app came to the FOREGROUND"
@@ -39,6 +45,16 @@ class LifecycleApp : Application() {
                 else -> ""
             }
             LifecycleLog.log(Layer.APP, "ProcessLifecycleOwner", event.name, meaning)
+            when (event) {
+                Lifecycle.Event.ON_START ->
+                    LifecycleLog.job("ProcessLifecycleOwner", "Refresh app-wide data", "e.g. re-check login, sync")
+                Lifecycle.Event.ON_STOP -> {
+                    AppData.flush()
+                    LifecycleLog.job("ProcessLifecycleOwner", "Save app data to disk (app may be killed next)",
+                        "draft=\"${AppData.draft}\", screenBVisits=${AppData.screenBVisits}")
+                }
+                else -> Unit
+            }
         })
     }
 
@@ -57,6 +73,7 @@ class LifecycleApp : Application() {
             else -> "level=$level"
         }
         LifecycleLog.log(Layer.APP, "Application", "onTrimMemory", name)
+        LifecycleLog.job("Application", "Free memory", "drop in-memory caches (UI is hidden or memory is low)")
         super.onTrimMemory(level)
     }
 

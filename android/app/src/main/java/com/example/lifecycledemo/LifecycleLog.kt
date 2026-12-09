@@ -19,7 +19,10 @@ import java.util.concurrent.CopyOnWriteArrayList
  */
 object LifecycleLog {
 
-    enum class Layer { APP, ACTIVITY, FRAGMENT, VIEW, STEP }
+    /** JOB = the real work a lifecycle method performs (logged right after its callback). */
+    enum class Layer { APP, ACTIVITY, FRAGMENT, VIEW, JOB, STEP }
+
+    fun job(source: String, job: String, detail: String = "") = log(Layer.JOB, source, job, detail)
 
     data class Entry(
         val seq: Int, val time: Long, val layer: Layer,

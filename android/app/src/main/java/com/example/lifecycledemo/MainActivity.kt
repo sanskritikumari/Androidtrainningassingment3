@@ -46,13 +46,36 @@ class MainActivity : LoggingActivity() {
         root.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
 
+        // JOB (onCreate): build the UI. NOTE: onCreate runs AGAIN after rotation, so
+        // truly one-time work is guarded with savedInstanceState == null.
+        if (savedInstanceState == null) {
+            LifecycleLog.job("MainActivity", "Build UI + one-time screen setup", "first creation (savedInstanceState == null)")
+        } else {
+            LifecycleLog.job("MainActivity", "Build UI again, skip one-time work",
+                "re-created after a configuration change; state comes from the Bundle")
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // JOB (onStart): start observing data only while the screen is visible.
         LifecycleLog.addListener(refresh)
         refresh()
+        LifecycleLog.job("MainActivity", "Register log listener + refresh list", "visible from now on")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // JOB (onStop): stop observing; the screen is no longer visible.
+        LifecycleLog.removeListener(refresh)
+        LifecycleLog.job("MainActivity", "Unregister log listener", "no UI updates while hidden")
     }
 
     override fun onDestroy() {
-        LifecycleLog.removeListener(refresh)
         super.onDestroy()
+        LifecycleLog.job("MainActivity", "Final cleanup",
+            if (isChangingConfigurations) "temporary destroy (rotation): keep shared state"
+            else "real exit (isFinishing=$isFinishing): release everything")
     }
 
     private fun button(id: Int, text: String, onClick: () -> Unit) = Button(this).apply {
@@ -82,14 +105,15 @@ class MainActivity : LoggingActivity() {
 
         override fun onBindViewHolder(holder: VH, position: Int) {
             val e = items[position]
-            holder.text.text = "${e.seq}. [${e.layer}] ${e.source}\n   ${e.event}" +
-                if (e.detail.isNotEmpty()) ": ${e.detail}" else ""
+            val head = if (e.layer == Layer.JOB) "${e.seq}.    ↳ JOB in ${e.source}" else "${e.seq}. [${e.layer}] ${e.source}"
+            holder.text.text = "$head\n   ${e.event}" + if (e.detail.isNotEmpty()) ": ${e.detail}" else ""
             holder.text.setTextColor(
                 when (e.layer) {
                     Layer.APP -> Color.rgb(198, 40, 40)
                     Layer.ACTIVITY -> Color.rgb(21, 101, 192)
                     Layer.FRAGMENT -> Color.rgb(106, 27, 154)
                     Layer.VIEW -> Color.rgb(46, 125, 50)
+                    Layer.JOB -> Color.rgb(123, 31, 162)
                     Layer.STEP -> Color.rgb(230, 81, 0)
                 }
             )

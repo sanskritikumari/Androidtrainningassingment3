@@ -8,6 +8,35 @@ enum Layer: String {
     case scene = "SCENE"    // UIWindowSceneDelegate
     case vc = "VC"          // UIViewController
     case view = "VIEW"      // UIView
+    case job = "JOB"        // the real work a lifecycle method performs
+}
+
+/// Small persistent store used to demonstrate which lifecycle method saves/restores data.
+final class AppData {
+    static let shared = AppData()
+    private let defaults = UserDefaults.standard
+
+    private init() {
+        // The scenario test starts from a clean slate so its assertions are repeatable.
+        if ProcessInfo.processInfo.arguments.contains("-resetTrace") {
+            ["draft", "screenBVisits", "launchCount"].forEach { defaults.removeObject(forKey: $0) }
+        }
+    }
+
+    var draft: String {
+        get { defaults.string(forKey: "draft") ?? "" }
+        set { defaults.set(newValue, forKey: "draft") }
+    }
+    var screenBVisits: Int {
+        get { defaults.integer(forKey: "screenBVisits") }
+        set { defaults.set(newValue, forKey: "screenBVisits") }
+    }
+    var launchCount: Int {
+        get { defaults.integer(forKey: "launchCount") }
+        set { defaults.set(newValue, forKey: "launchCount") }
+    }
+    /// When the scene last became active (for the "session clock" job).
+    var activeSince: Date?
 }
 
 struct LifecycleEntry {

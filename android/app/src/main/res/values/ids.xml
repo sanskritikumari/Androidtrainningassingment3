@@ -6,4 +6,7 @@
     <item name="btn_close_dialog" type="id" />
     <item name="log_list" type="id" />
     <item name="fragment_container" type="id" />
+    <item name="visit_label" type="id" />
+    <item name="stopwatch_label" type="id" />
+    <item name="draft_input" type="id" />
 </resources>
