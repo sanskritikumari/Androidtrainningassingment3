@@ -16,6 +16,18 @@ simulator/emulator and records the traces.
 Both apps show the live log on screen (colour-coded by layer), print it to the console
 (`LIFECYCLE …`) and write it to `lifecycle_trace.txt`.
 
+**Part 2: which method does which job.** Every lifecycle method also performs its real job, shown
+as a purple `↳ JOB` line under the callback:
+- build the UI once in `viewDidLoad` / `onCreateView`
+- restore a draft, and refresh a visit counter in `viewWillAppear` / `onStart`
+- size-based layout in `viewDidLayoutSubviews` / `onSizeChanged`
+- start a stopwatch in `viewDidAppear` / `onResume`, and stop it and save the draft in
+  `viewWillDisappear` / `onPause`
+- save data in `sceneDidEnterBackground` / `ON_STOP`, and clean up in `deinit` / `onDestroyView`
+
+The tests verify each job runs in the right callback, and that the data survives a real kill and
+relaunch. See [REPORT.md §8](REPORT.md).
+
 ## Scenarios run in CI
 **iOS (XCUITest):** cold launch → push ScreenB → pop → page sheet → full-screen modal → rotate →
 Home (background) → foreground → terminate.
@@ -30,17 +42,21 @@ Recorded timelines are in [`docs/ios-timeline.txt`](docs/ios-timeline.txt) and
 
 **iOS: iPhone simulator**
 
-| Launch (live log) | Pushed Screen B | Page sheet | Full-screen modal |
+| Launch (live log) | Screen B, visit 1 | Visit 2: draft restored | After kill + relaunch: visit 3 |
 |---|---|---|---|
-| ![](docs/screenshots/ios/01_launch.png) | ![](docs/screenshots/ios/02_screen_b.png) | ![](docs/screenshots/ios/03_sheet.png) | ![](docs/screenshots/ios/04_full_screen.png) |
+| ![](docs/screenshots/ios/01_launch.png) | ![](docs/screenshots/ios/02_screen_b.png) | ![](docs/screenshots/ios/02b_screen_b_restored.png) | ![](docs/screenshots/ios/07_after_relaunch.png) |
+
+| Page sheet | Full-screen modal |
+|---|---|
+| ![](docs/screenshots/ios/03_sheet.png) | ![](docs/screenshots/ios/04_full_screen.png) |
 
 ![Landscape: viewWillTransition and re-layout](docs/screenshots/ios/05_landscape.png)
 
 **Android: Android 10 emulator**
 
-| Launch (live log) | Screen B (Activity + Fragment + View) | Dialog Activity on top | Log after the scenarios |
-|---|---|---|---|
-| ![](docs/screenshots/android/01_launch.png) | ![](docs/screenshots/android/02_screen_b.png) | ![](docs/screenshots/android/03_dialog.png) | ![](docs/screenshots/android/04_log_screen.png) |
+| Launch (live log) | Screen B, visit 1 | Visit 2: draft restored | Dialog Activity on top | Log with JOB lines |
+|---|---|---|---|---|
+| ![](docs/screenshots/android/01_launch.png) | ![](docs/screenshots/android/02_screen_b.png) | ![](docs/screenshots/android/02b_screen_b_restored.png) | ![](docs/screenshots/android/03_dialog.png) | ![](docs/screenshots/android/04_log_screen.png) |
 
 ## Run it yourself
 **Android:** open `android/` in Android Studio and run, or `cd android && ./gradlew installDebug`.

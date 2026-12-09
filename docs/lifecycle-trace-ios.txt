@@ -1,109 +1,237 @@
-2026-12-09T05:36:32.133Z|APP|AppDelegate|init|
-2026-12-09T05:36:33.100Z|APP|AppDelegate|application(_:willFinishLaunchingWithOptions:)|state=background
-2026-12-09T05:36:33.102Z|APP|AppDelegate|application(_:didFinishLaunchingWithOptions:)|state=background
-2026-12-09T05:36:33.162Z|APP|AppDelegate|application(_:configurationForConnecting:options:)|role=UIWindowSceneSessionRoleApplication
-2026-12-09T05:36:33.168Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation unknown → portrait
-2026-12-09T05:36:33.173Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.180Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.181Z|SCENE|SceneDelegate|scene(_:willConnectTo:options:)|activationState=unattached
-2026-12-09T05:36:33.207Z|VC|ScreenA|init(nibName:bundle:)|
-2026-12-09T05:36:33.238Z|VC|ScreenA|willMove(toParent:)|parent=UINavigationController
-2026-12-09T05:36:33.292Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.292Z|SCENE|SceneDelegate|sceneWillEnterForeground(_:)|activationState=unattached
-2026-12-09T05:36:33.297Z|APP|UIApplication|willEnterForegroundNotification|state=inactive
-2026-12-09T05:36:33.299Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.302Z|VC|ScreenA|loadView|creates the root view
-2026-12-09T05:36:33.303Z|VC|ScreenA|viewDidLoad|called ONCE per controller
-2026-12-09T05:36:33.345Z|VC|ScreenA|viewWillAppear(_:)|animated=false
-2026-12-09T05:36:33.362Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:33.364Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:33.365Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:36:33.572Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.573Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:36:33.573Z|SCENE|SceneDelegate|sceneDidBecomeActive(_:)|activationState=foregroundActive
-2026-12-09T05:36:33.575Z|APP|UIApplication|didBecomeActiveNotification|state=active
-2026-12-09T05:36:33.595Z|VC|ScreenA|viewDidAppear(_:)|animated=false
-2026-12-09T05:36:33.595Z|VC|ScreenA|didMove(toParent:)|parent=UINavigationController
-2026-12-09T05:36:38.086Z|VC|ScreenB|init(nibName:bundle:)|
-2026-12-09T05:36:38.139Z|VC|ScreenB|willMove(toParent:)|parent=UINavigationController
-2026-12-09T05:36:38.143Z|VC|ScreenB|loadView|creates the root view
-2026-12-09T05:36:38.144Z|VC|ScreenB|viewDidLoad|called ONCE per controller
-2026-12-09T05:36:38.145Z|VIEW|LifecycleView|init(frame:)|
-2026-12-09T05:36:38.160Z|VIEW|LifecycleView|willMove(toSuperview:)|UIView
-2026-12-09T05:36:38.161Z|VIEW|LifecycleView|didMoveToSuperview|added
-2026-12-09T05:36:38.161Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
-2026-12-09T05:36:38.162Z|VC|ScreenB|viewWillAppear(_:)|animated=true
-2026-12-09T05:36:38.174Z|VIEW|LifecycleView|willMove(toWindow:)|UIWindow (going on screen)
-2026-12-09T05:36:38.175Z|VIEW|LifecycleView|didMoveToWindow|on screen
-2026-12-09T05:36:38.189Z|VC|ScreenB|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:38.291Z|VC|ScreenB|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:38.292Z|VC|ScreenB|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:36:38.292Z|VIEW|LifecycleView|layoutSubviews|bounds=220x140
-2026-12-09T05:36:38.295Z|VIEW|LifecycleView|draw(_:)|rect=220x140
-2026-12-09T05:36:38.819Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
-2026-12-09T05:36:38.821Z|VC|ScreenB|viewDidAppear(_:)|animated=true
-2026-12-09T05:36:38.822Z|VC|ScreenB|didMove(toParent:)|parent=UINavigationController
-2026-12-09T05:36:41.351Z|VC|ScreenB|willMove(toParent:)|parent=nil (being removed)
-2026-12-09T05:36:41.354Z|VC|ScreenB|viewWillDisappear(_:)|animated=true
-2026-12-09T05:36:41.355Z|VC|ScreenA|viewWillAppear(_:)|animated=true
-2026-12-09T05:36:41.360Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:41.372Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:41.372Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:36:41.884Z|VIEW|LifecycleView|willMove(toWindow:)|nil (leaving the screen)
-2026-12-09T05:36:41.885Z|VIEW|LifecycleView|didMoveToWindow|off screen
-2026-12-09T05:36:41.887Z|VC|ScreenB|viewDidDisappear(_:)|animated=true
-2026-12-09T05:36:41.888Z|VC|ScreenB|didMove(toParent:)|parent=nil (removed)
-2026-12-09T05:36:41.889Z|VC|ScreenA|viewDidAppear(_:)|animated=true
-2026-12-09T05:36:41.928Z|VC|ScreenB|deinit|controller freed from memory
-2026-12-09T05:36:41.928Z|VIEW|LifecycleView|willMove(toSuperview:)|nil (being removed)
-2026-12-09T05:36:41.928Z|VIEW|LifecycleView|didMoveToSuperview|removed
-2026-12-09T05:36:41.929Z|VIEW|LifecycleView|deinit|
-2026-12-09T05:36:45.069Z|VC|Modal(sheet)|init(nibName:bundle:)|
-2026-12-09T05:36:45.075Z|VC|Modal(sheet)|loadView|creates the root view
-2026-12-09T05:36:45.076Z|VC|Modal(sheet)|viewDidLoad|called ONCE per controller
-2026-12-09T05:36:45.101Z|VC|Modal(sheet)|viewWillAppear(_:)|animated=true
-2026-12-09T05:36:45.105Z|VC|Modal(sheet)|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:45.106Z|VC|Modal(sheet)|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:45.107Z|VC|Modal(sheet)|viewDidLayoutSubviews|bounds=402x802
-2026-12-09T05:36:45.688Z|VC|Modal(sheet)|viewDidAppear(_:)|animated=true
-2026-12-09T05:36:49.105Z|VC|Modal(sheet)|viewWillDisappear(_:)|animated=true
-2026-12-09T05:36:49.645Z|VC|Modal(sheet)|viewDidDisappear(_:)|animated=true
-2026-12-09T05:36:49.646Z|VC|Modal(sheet)|deinit|controller freed from memory
-2026-12-09T05:36:51.587Z|VC|Modal(fullScreen)|init(nibName:bundle:)|
-2026-12-09T05:36:51.587Z|VC|Modal(fullScreen)|loadView|creates the root view
-2026-12-09T05:36:51.588Z|VC|Modal(fullScreen)|viewDidLoad|called ONCE per controller
-2026-12-09T05:36:51.593Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
-2026-12-09T05:36:51.593Z|VC|Modal(fullScreen)|viewWillAppear(_:)|animated=true
-2026-12-09T05:36:51.595Z|VC|Modal(fullScreen)|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:51.596Z|VC|Modal(fullScreen)|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:51.597Z|VC|Modal(fullScreen)|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:36:52.122Z|VC|Modal(fullScreen)|viewDidAppear(_:)|animated=true
-2026-12-09T05:36:52.123Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
-2026-12-09T05:36:55.001Z|VC|Modal(fullScreen)|viewWillDisappear(_:)|animated=true
-2026-12-09T05:36:55.002Z|VC|ScreenA|viewWillAppear(_:)|animated=true
-2026-12-09T05:36:55.007Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
-2026-12-09T05:36:55.012Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:55.013Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:36:55.542Z|VC|ScreenA|viewDidAppear(_:)|animated=true
-2026-12-09T05:36:55.543Z|VC|Modal(fullScreen)|viewDidDisappear(_:)|animated=true
-2026-12-09T05:36:55.543Z|VC|Modal(fullScreen)|deinit|controller freed from memory
-2026-12-09T05:36:58.631Z|VC|ScreenA|viewWillTransition(to:with:)|new size=874x402
-2026-12-09T05:36:58.640Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:36:58.640Z|VC|ScreenA|viewDidLayoutSubviews|bounds=874x402
-2026-12-09T05:36:58.653Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → landscapeRight
-2026-12-09T05:37:01.456Z|VC|ScreenA|viewWillTransition(to:with:)|new size=402x874
-2026-12-09T05:37:01.465Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
-2026-12-09T05:37:01.465Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
-2026-12-09T05:37:01.474Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation landscapeRight → portrait
-2026-12-09T05:37:04.309Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:37:04.311Z|SCENE|SceneDelegate|sceneWillResignActive(_:)|activationState=foregroundActive
-2026-12-09T05:37:04.315Z|APP|UIApplication|willResignActiveNotification|state=active
-2026-12-09T05:37:05.572Z|SCENE|SceneDelegate|sceneDidEnterBackground(_:)|activationState=background
-2026-12-09T05:37:05.583Z|APP|UIApplication|didEnterBackgroundNotification|state=background
-2026-12-09T05:37:05.769Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:37:05.945Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:37:07.609Z|SCENE|SceneDelegate|sceneWillEnterForeground(_:)|activationState=background
-2026-12-09T05:37:07.610Z|APP|UIApplication|willEnterForegroundNotification|state=background
-2026-12-09T05:37:07.905Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
-2026-12-09T05:37:07.906Z|SCENE|SceneDelegate|sceneDidBecomeActive(_:)|activationState=foregroundActive
-2026-12-09T05:37:07.909Z|APP|UIApplication|didBecomeActiveNotification|state=active
+2026-12-09T06:13:49.983Z|APP|AppDelegate|init|
+2026-12-09T06:13:51.382Z|APP|AppDelegate|application(_:willFinishLaunchingWithOptions:)|state=background
+2026-12-09T06:13:51.394Z|APP|AppDelegate|application(_:didFinishLaunchingWithOptions:)|state=background
+2026-12-09T06:13:51.502Z|JOB|AppDelegate|One-time app setup|register notification observers, count launch #1
+2026-12-09T06:13:51.527Z|APP|AppDelegate|application(_:configurationForConnecting:options:)|role=UIWindowSceneSessionRoleApplication
+2026-12-09T06:13:51.543Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation unknown → portrait
+2026-12-09T06:13:51.561Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:51.575Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:51.577Z|SCENE|SceneDelegate|scene(_:willConnectTo:options:)|activationState=unattached
+2026-12-09T06:13:51.642Z|VC|ScreenA|init(nibName:bundle:)|
+2026-12-09T06:13:51.722Z|VC|ScreenA|willMove(toParent:)|parent=UINavigationController
+2026-12-09T06:13:51.737Z|JOB|SceneDelegate|Create the window and root screen|UIWindow + UINavigationController(ScreenA)
+2026-12-09T06:13:51.801Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:51.803Z|SCENE|SceneDelegate|sceneWillEnterForeground(_:)|activationState=unattached
+2026-12-09T06:13:51.804Z|JOB|SceneDelegate|Refresh data that may be stale|e.g. re-check login, reload feed (launch #1)
+2026-12-09T06:13:51.807Z|APP|UIApplication|willEnterForegroundNotification|state=inactive
+2026-12-09T06:13:51.977Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:51.984Z|VC|ScreenA|loadView|creates the root view
+2026-12-09T06:13:51.984Z|VC|ScreenA|viewDidLoad|called ONCE per controller
+2026-12-09T06:13:52.027Z|JOB|ScreenA|Build UI once|4 buttons, table, log observer (viewDidLoad never runs again)
+2026-12-09T06:13:52.028Z|VC|ScreenA|viewWillAppear(_:)|animated=false
+2026-12-09T06:13:52.029Z|JOB|ScreenA|Refresh visible data|reload table (21 rows)
+2026-12-09T06:13:52.038Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:13:52.046Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:13:52.047Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:13:52.683Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:52.702Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:13:52.705Z|SCENE|SceneDelegate|sceneDidBecomeActive(_:)|activationState=foregroundActive
+2026-12-09T06:13:52.706Z|JOB|SceneDelegate|Resume app-wide work|session clock started; restart paused tasks
+2026-12-09T06:13:52.711Z|APP|UIApplication|didBecomeActiveNotification|state=active
+2026-12-09T06:13:52.753Z|VC|ScreenA|viewDidAppear(_:)|animated=false
+2026-12-09T06:13:52.754Z|VC|ScreenA|didMove(toParent:)|parent=UINavigationController
+2026-12-09T06:13:57.504Z|VIEW|LifecycleView|init(frame:)|
+2026-12-09T06:13:57.577Z|VC|ScreenB|init(nibName:bundle:)|
+2026-12-09T06:13:57.578Z|VC|ScreenB|willMove(toParent:)|parent=UINavigationController
+2026-12-09T06:13:57.580Z|VC|ScreenB|loadView|creates the root view
+2026-12-09T06:13:57.581Z|VC|ScreenB|viewDidLoad|called ONCE per controller
+2026-12-09T06:13:57.584Z|VIEW|LifecycleView|willMove(toSuperview:)|UIStackView
+2026-12-09T06:13:57.595Z|VIEW|LifecycleView|didMoveToSuperview|added
+2026-12-09T06:13:57.597Z|JOB|ScreenB|Build UI once + restore draft|draft restored = ""
+2026-12-09T06:13:57.598Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
+2026-12-09T06:13:57.598Z|VC|ScreenB|viewWillAppear(_:)|animated=true
+2026-12-09T06:13:57.600Z|JOB|ScreenB|Refresh data on every appearance|visit #1
+2026-12-09T06:13:57.626Z|VIEW|LifecycleView|willMove(toWindow:)|UIWindow (going on screen)
+2026-12-09T06:13:57.628Z|VIEW|LifecycleView|didMoveToWindow|on screen
+2026-12-09T06:13:57.631Z|JOB|LifecycleView|Start pulse animation|view is now in a window
+2026-12-09T06:13:57.635Z|VC|ScreenB|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:13:57.734Z|VC|ScreenB|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:13:57.734Z|VC|ScreenB|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:13:57.735Z|VIEW|LifecycleView|layoutSubviews|bounds=220x120
+2026-12-09T06:13:57.735Z|JOB|LifecycleView|Size-based geometry|cornerRadius = 20% of height = 24
+2026-12-09T06:13:57.737Z|JOB|ScreenB|Size-based layout|stopwatch corner radius = height/2 = 22
+2026-12-09T06:13:57.804Z|VIEW|LifecycleView|draw(_:)|rect=220x120
+2026-12-09T06:13:57.805Z|JOB|LifecycleView|Custom drawing|draw the title text with Core Graphics
+2026-12-09T06:13:58.333Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
+2026-12-09T06:13:58.334Z|VC|ScreenB|viewDidAppear(_:)|animated=true
+2026-12-09T06:13:58.335Z|JOB|ScreenB|Start stopwatch timer|only now is the screen fully visible
+2026-12-09T06:13:58.336Z|VC|ScreenB|didMove(toParent:)|parent=UINavigationController
+2026-12-09T06:14:09.674Z|VC|ScreenB|willMove(toParent:)|parent=nil (being removed)
+2026-12-09T06:14:09.842Z|VC|ScreenB|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:09.848Z|JOB|ScreenB|Stop timer + save draft|stopped at 9s, draft saved = "Hello lifecycle"
+2026-12-09T06:14:09.849Z|VC|ScreenA|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:09.851Z|JOB|ScreenA|Refresh visible data|reload table (62 rows)
+2026-12-09T06:14:09.857Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:09.887Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:09.888Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:10.406Z|VIEW|LifecycleView|willMove(toWindow:)|nil (leaving the screen)
+2026-12-09T06:14:10.409Z|VIEW|LifecycleView|didMoveToWindow|off screen
+2026-12-09T06:14:10.409Z|JOB|LifecycleView|Stop pulse animation|view left the window
+2026-12-09T06:14:10.410Z|VC|ScreenB|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:10.411Z|JOB|ScreenB|Release resources|keyboard dismissed; would stop camera/location here
+2026-12-09T06:14:10.451Z|VC|ScreenB|didMove(toParent:)|parent=nil (removed)
+2026-12-09T06:14:10.451Z|VC|ScreenA|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:10.452Z|JOB|ScreenB|Final cleanup|deinit: timer invalidated, nothing left retained
+2026-12-09T06:14:10.453Z|VC|ScreenB|deinit|controller freed from memory
+2026-12-09T06:14:10.466Z|VIEW|LifecycleView|willMove(toSuperview:)|nil (being removed)
+2026-12-09T06:14:10.467Z|VIEW|LifecycleView|didMoveToSuperview|removed
+2026-12-09T06:14:10.470Z|VIEW|LifecycleView|deinit|
+2026-12-09T06:14:13.541Z|VIEW|LifecycleView|init(frame:)|
+2026-12-09T06:14:13.543Z|VC|ScreenB#2|init(nibName:bundle:)|
+2026-12-09T06:14:13.544Z|VC|ScreenB#2|willMove(toParent:)|parent=UINavigationController
+2026-12-09T06:14:13.546Z|VC|ScreenB#2|loadView|creates the root view
+2026-12-09T06:14:13.547Z|VC|ScreenB#2|viewDidLoad|called ONCE per controller
+2026-12-09T06:14:13.549Z|VIEW|LifecycleView|willMove(toSuperview:)|UIStackView
+2026-12-09T06:14:13.550Z|VIEW|LifecycleView|didMoveToSuperview|added
+2026-12-09T06:14:13.553Z|JOB|ScreenB#2|Build UI once + restore draft|draft restored = "Hello lifecycle"
+2026-12-09T06:14:13.554Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:13.555Z|VC|ScreenB#2|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:13.556Z|JOB|ScreenB#2|Refresh data on every appearance|visit #2
+2026-12-09T06:14:13.564Z|VIEW|LifecycleView|willMove(toWindow:)|UIWindow (going on screen)
+2026-12-09T06:14:13.565Z|VIEW|LifecycleView|didMoveToWindow|on screen
+2026-12-09T06:14:13.567Z|JOB|LifecycleView|Start pulse animation|view is now in a window
+2026-12-09T06:14:13.569Z|VC|ScreenB#2|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:13.603Z|VC|ScreenB#2|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:13.612Z|VC|ScreenB#2|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:13.613Z|VIEW|LifecycleView|layoutSubviews|bounds=220x120
+2026-12-09T06:14:13.616Z|JOB|LifecycleView|Size-based geometry|cornerRadius = 20% of height = 24
+2026-12-09T06:14:13.619Z|JOB|ScreenB#2|Size-based layout|stopwatch corner radius = height/2 = 22
+2026-12-09T06:14:13.622Z|VIEW|LifecycleView|draw(_:)|rect=220x120
+2026-12-09T06:14:13.623Z|JOB|LifecycleView|Custom drawing|draw the title text with Core Graphics
+2026-12-09T06:14:14.131Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:14.132Z|VC|ScreenB#2|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:14.133Z|JOB|ScreenB#2|Start stopwatch timer|only now is the screen fully visible
+2026-12-09T06:14:14.133Z|VC|ScreenB#2|didMove(toParent:)|parent=UINavigationController
+2026-12-09T06:14:17.956Z|VC|ScreenB#2|willMove(toParent:)|parent=nil (being removed)
+2026-12-09T06:14:17.967Z|VC|ScreenB#2|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:17.968Z|JOB|ScreenB#2|Stop timer + save draft|stopped at 3s, draft saved = "Hello lifecycle"
+2026-12-09T06:14:17.969Z|VC|ScreenA|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:17.973Z|JOB|ScreenA|Refresh visible data|reload table (108 rows)
+2026-12-09T06:14:18.077Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:18.099Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:18.100Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:18.626Z|VIEW|LifecycleView|willMove(toWindow:)|nil (leaving the screen)
+2026-12-09T06:14:18.628Z|VIEW|LifecycleView|didMoveToWindow|off screen
+2026-12-09T06:14:18.629Z|JOB|LifecycleView|Stop pulse animation|view left the window
+2026-12-09T06:14:18.631Z|VC|ScreenB#2|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:18.633Z|JOB|ScreenB#2|Release resources|keyboard dismissed; would stop camera/location here
+2026-12-09T06:14:18.648Z|VC|ScreenB#2|didMove(toParent:)|parent=nil (removed)
+2026-12-09T06:14:18.649Z|VC|ScreenA|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:18.653Z|JOB|ScreenB#2|Final cleanup|deinit: timer invalidated, nothing left retained
+2026-12-09T06:14:18.653Z|VC|ScreenB#2|deinit|controller freed from memory
+2026-12-09T06:14:18.654Z|VIEW|LifecycleView|willMove(toSuperview:)|nil (being removed)
+2026-12-09T06:14:18.654Z|VIEW|LifecycleView|didMoveToSuperview|removed
+2026-12-09T06:14:18.749Z|VIEW|LifecycleView|deinit|
+2026-12-09T06:14:22.914Z|VC|Modal(sheet)|init(nibName:bundle:)|
+2026-12-09T06:14:22.950Z|VC|Modal(sheet)|loadView|creates the root view
+2026-12-09T06:14:22.952Z|VC|Modal(sheet)|viewDidLoad|called ONCE per controller
+2026-12-09T06:14:22.997Z|VC|Modal(sheet)|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:23.003Z|VC|Modal(sheet)|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:23.004Z|VC|Modal(sheet)|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:23.005Z|VC|Modal(sheet)|viewDidLayoutSubviews|bounds=402x802
+2026-12-09T06:14:23.590Z|VC|Modal(sheet)|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:28.177Z|VC|Modal(sheet)|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:28.749Z|VC|Modal(sheet)|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:28.751Z|VC|Modal(sheet)|deinit|controller freed from memory
+2026-12-09T06:14:31.294Z|VC|Modal(fullScreen)|init(nibName:bundle:)|
+2026-12-09T06:14:31.296Z|VC|Modal(fullScreen)|loadView|creates the root view
+2026-12-09T06:14:31.297Z|VC|Modal(fullScreen)|viewDidLoad|called ONCE per controller
+2026-12-09T06:14:31.317Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:31.318Z|VC|Modal(fullScreen)|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:31.329Z|VC|Modal(fullScreen)|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:31.330Z|VC|Modal(fullScreen)|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:31.341Z|VC|Modal(fullScreen)|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:31.897Z|VC|Modal(fullScreen)|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:31.898Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:34.741Z|VC|Modal(fullScreen)|viewWillDisappear(_:)|animated=true
+2026-12-09T06:14:34.743Z|VC|ScreenA|viewWillAppear(_:)|animated=true
+2026-12-09T06:14:34.743Z|JOB|ScreenA|Refresh visible data|reload table (147 rows)
+2026-12-09T06:14:34.753Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:34.758Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:34.766Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:35.280Z|VC|ScreenA|viewDidAppear(_:)|animated=true
+2026-12-09T06:14:35.281Z|VC|Modal(fullScreen)|viewDidDisappear(_:)|animated=true
+2026-12-09T06:14:35.282Z|VC|Modal(fullScreen)|deinit|controller freed from memory
+2026-12-09T06:14:38.844Z|VC|ScreenA|viewWillTransition(to:with:)|new size=874x402
+2026-12-09T06:14:38.846Z|JOB|ScreenA|Adapt layout to new size|buttons stack → horizontal (landscape)
+2026-12-09T06:14:38.896Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:38.898Z|VC|ScreenA|viewDidLayoutSubviews|bounds=874x402
+2026-12-09T06:14:38.992Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → landscapeRight
+2026-12-09T06:14:41.938Z|VC|ScreenA|viewWillTransition(to:with:)|new size=402x874
+2026-12-09T06:14:41.940Z|JOB|ScreenA|Adapt layout to new size|buttons stack → vertical (portrait)
+2026-12-09T06:14:41.959Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:41.960Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:41.989Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation landscapeRight → portrait
+2026-12-09T06:14:44.849Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:44.850Z|SCENE|SceneDelegate|sceneWillResignActive(_:)|activationState=foregroundActive
+2026-12-09T06:14:44.850Z|JOB|SceneDelegate|Pause app-wide work|session clock stopped after 52s; pause games/media
+2026-12-09T06:14:45.030Z|APP|UIApplication|willResignActiveNotification|state=active
+2026-12-09T06:14:46.427Z|SCENE|SceneDelegate|sceneDidEnterBackground(_:)|activationState=background
+2026-12-09T06:14:46.428Z|JOB|SceneDelegate|Save user data (app may be killed next)|draft="Hello lifecycle", screenBVisits=2
+2026-12-09T06:14:46.452Z|APP|UIApplication|didEnterBackgroundNotification|state=background
+2026-12-09T06:14:46.724Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:47.095Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:48.154Z|SCENE|SceneDelegate|sceneWillEnterForeground(_:)|activationState=background
+2026-12-09T06:14:48.155Z|JOB|SceneDelegate|Refresh data that may be stale|e.g. re-check login, reload feed (launch #1)
+2026-12-09T06:14:48.156Z|APP|UIApplication|willEnterForegroundNotification|state=background
+2026-12-09T06:14:48.409Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:48.604Z|SCENE|SceneDelegate|sceneDidBecomeActive(_:)|activationState=foregroundActive
+2026-12-09T06:14:48.605Z|JOB|SceneDelegate|Resume app-wide work|session clock started; restart paused tasks
+2026-12-09T06:14:48.609Z|APP|UIApplication|didBecomeActiveNotification|state=active
+2026-12-09T06:14:56.955Z|APP|AppDelegate|init|
+2026-12-09T06:14:58.931Z|APP|AppDelegate|application(_:willFinishLaunchingWithOptions:)|state=background
+2026-12-09T06:14:58.935Z|APP|AppDelegate|application(_:didFinishLaunchingWithOptions:)|state=background
+2026-12-09T06:14:58.937Z|JOB|AppDelegate|One-time app setup|register notification observers, count launch #2
+2026-12-09T06:14:59.140Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation unknown → portrait
+2026-12-09T06:14:59.149Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.150Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.152Z|SCENE|SceneDelegate|scene(_:willConnectTo:options:)|activationState=unattached
+2026-12-09T06:14:59.215Z|VC|ScreenA|init(nibName:bundle:)|
+2026-12-09T06:14:59.306Z|VC|ScreenA|willMove(toParent:)|parent=UINavigationController
+2026-12-09T06:14:59.310Z|JOB|SceneDelegate|Create the window and root screen|UIWindow + UINavigationController(ScreenA)
+2026-12-09T06:14:59.342Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.342Z|SCENE|SceneDelegate|sceneWillEnterForeground(_:)|activationState=unattached
+2026-12-09T06:14:59.343Z|JOB|SceneDelegate|Refresh data that may be stale|e.g. re-check login, reload feed (launch #2)
+2026-12-09T06:14:59.344Z|APP|UIApplication|willEnterForegroundNotification|state=inactive
+2026-12-09T06:14:59.345Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.349Z|VC|ScreenA|loadView|creates the root view
+2026-12-09T06:14:59.349Z|VC|ScreenA|viewDidLoad|called ONCE per controller
+2026-12-09T06:14:59.371Z|JOB|ScreenA|Build UI once|4 buttons, table, log observer (viewDidLoad never runs again)
+2026-12-09T06:14:59.372Z|VC|ScreenA|viewWillAppear(_:)|animated=false
+2026-12-09T06:14:59.374Z|JOB|ScreenA|Refresh visible data|reload table (20 rows)
+2026-12-09T06:14:59.388Z|VC|ScreenA|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:14:59.389Z|VC|ScreenA|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:14:59.389Z|VC|ScreenA|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:14:59.913Z|VC|ScreenA|viewDidAppear(_:)|animated=false
+2026-12-09T06:14:59.918Z|VC|ScreenA|didMove(toParent:)|parent=UINavigationController
+2026-12-09T06:14:59.932Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.934Z|SCENE|SceneDelegate|windowScene(_:didUpdate:interfaceOrientation:traitCollection:)|orientation portrait → portrait
+2026-12-09T06:14:59.941Z|SCENE|SceneDelegate|sceneDidBecomeActive(_:)|activationState=foregroundActive
+2026-12-09T06:14:59.941Z|JOB|SceneDelegate|Resume app-wide work|session clock started; restart paused tasks
+2026-12-09T06:14:59.956Z|APP|UIApplication|didBecomeActiveNotification|state=active
+2026-12-09T06:15:02.588Z|VIEW|LifecycleView|init(frame:)|
+2026-12-09T06:15:02.602Z|VC|ScreenB|init(nibName:bundle:)|
+2026-12-09T06:15:02.603Z|VC|ScreenB|willMove(toParent:)|parent=UINavigationController
+2026-12-09T06:15:02.604Z|VC|ScreenB|loadView|creates the root view
+2026-12-09T06:15:02.605Z|VC|ScreenB|viewDidLoad|called ONCE per controller
+2026-12-09T06:15:02.633Z|VIEW|LifecycleView|willMove(toSuperview:)|UIStackView
+2026-12-09T06:15:02.633Z|VIEW|LifecycleView|didMoveToSuperview|added
+2026-12-09T06:15:02.635Z|JOB|ScreenB|Build UI once + restore draft|draft restored = "Hello lifecycle"
+2026-12-09T06:15:02.636Z|VC|ScreenA|viewWillDisappear(_:)|animated=true
+2026-12-09T06:15:02.637Z|VC|ScreenB|viewWillAppear(_:)|animated=true
+2026-12-09T06:15:02.639Z|JOB|ScreenB|Refresh data on every appearance|visit #3
+2026-12-09T06:15:02.669Z|VIEW|LifecycleView|willMove(toWindow:)|UIWindow (going on screen)
+2026-12-09T06:15:02.670Z|VIEW|LifecycleView|didMoveToWindow|on screen
+2026-12-09T06:15:02.672Z|JOB|LifecycleView|Start pulse animation|view is now in a window
+2026-12-09T06:15:02.675Z|VC|ScreenB|viewIsAppearing(_:)|view is in the hierarchy with final size
+2026-12-09T06:15:02.758Z|VC|ScreenB|viewWillLayoutSubviews|first layout pass of this appearance
+2026-12-09T06:15:02.759Z|VC|ScreenB|viewDidLayoutSubviews|bounds=402x874
+2026-12-09T06:15:02.760Z|VIEW|LifecycleView|layoutSubviews|bounds=220x120
+2026-12-09T06:15:02.761Z|JOB|LifecycleView|Size-based geometry|cornerRadius = 20% of height = 24
+2026-12-09T06:15:02.763Z|JOB|ScreenB|Size-based layout|stopwatch corner radius = height/2 = 22
+2026-12-09T06:15:02.784Z|VIEW|LifecycleView|draw(_:)|rect=220x120
+2026-12-09T06:15:02.785Z|JOB|LifecycleView|Custom drawing|draw the title text with Core Graphics
+2026-12-09T06:15:03.326Z|VC|ScreenA|viewDidDisappear(_:)|animated=true
+2026-12-09T06:15:03.326Z|VC|ScreenB|viewDidAppear(_:)|animated=true
+2026-12-09T06:15:03.327Z|JOB|ScreenB|Start stopwatch timer|only now is the screen fully visible
+2026-12-09T06:15:03.328Z|VC|ScreenB|didMove(toParent:)|parent=UINavigationController

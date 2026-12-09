@@ -14,6 +14,7 @@ final class LifecycleView: UIView {
         log.log(.view, name, "init(frame:)")
         backgroundColor = .systemTeal
         contentMode = .redraw
+        clipsToBounds = true   // needed so the corner radius also clips what draw(_:) paints
         isAccessibilityElement = true
         accessibilityLabel = "LifecycleView"
     }

@@ -1,6 +1,7 @@
 # Project Report: App and View Lifecycles on iOS and Android
 
-**Assignment:** Understand the App and View life cycle by executing each state of the app and view delegates.
+**Assignment:** Part 1: understand the App and View life cycle by executing each state of the app and view delegates.
+Part 2: order of execution, and which method/state performs a specific job (section 8).
 **Platforms:** iOS 15+ (Swift, UIKit) and Android 7.0+ (Kotlin)
 **Repository:** https://github.com/sanskritikumari/Androidtrainningassingment3
 **Date:** December 2026
@@ -17,6 +18,12 @@ screen and back, showing a modal, rotating, going to the background, returning, 
 The resulting **recorded traces** (`docs/ios-timeline.txt`, `docs/android-timeline.txt`) are the
 evidence this report is built on. Every sequence quoted below happened in a real run.
 
+**Part 2** goes further: every lifecycle method now **performs the real job it is meant for**
+(build the UI once, restore a draft, refresh data, size-based layout, start and stop a timer,
+save data before the app can be killed, clean up). Each job is logged as a `↳ JOB` line directly
+under the callback that ran it. The tests check that each job happens in the correct callback,
+and that the saved data survives a real process kill.
+
 ## 2. Objectives
 
 1. Implement **every** callback of the app delegate, scene delegate, view controller and view
@@ -25,6 +32,8 @@ evidence this report is built on. Every sequence quoted below happened in a real
 3. Explain each transition and the rules it shows (what is called once, what repeats, what is
    *not* called).
 4. Compare the iOS and Android models side by side.
+5. **(Part 2)** Show the order of execution and which method or state performs each specific job,
+   proven by real jobs running inside those methods.
 
 ## 3. What was built
 
@@ -66,6 +75,9 @@ UIVIEW                   init → willMove(toSuperview) → didMoveToSuperview �
 ```
 
 ### 4.2 Recorded sequences (from `docs/ios-timeline.txt`)
+
+*(Part 1 view: lifecycle callbacks only. The `↳ JOB` lines that the current traces also contain
+are explained in section 8.)*
 
 **Step 1: Cold launch**
 
@@ -173,6 +185,8 @@ VIEW             <init> → onAttachedToWindow → onWindowVisibilityChanged →
 ```
 
 ### 5.2 Recorded sequences (from `docs/android-timeline.txt`)
+
+*(Part 1 view: lifecycle callbacks only. `↳ JOB` lines are explained in section 8.)*
 
 **Process start** (before the test even begins): `Application <init>` → `attachBaseContext` →
 `onCreate` → `ProcessLifecycleOwner ON_CREATE`.
@@ -301,26 +315,171 @@ The Android scenario test asserts three ordering rules on the recorded trace:
 6. **For app-wide foreground/background**, use the scene delegate (iOS) or
    `ProcessLifecycleOwner` (Android), not individual screens.
 
-## 8. Testing and results
+## 8. Part 2: Order of execution and which method does which job
+
+### 8.1 How it is demonstrated
+
+Each lifecycle method now does real work, not just logging, and records that work as a
+`↳ JOB` line right after its callback. A few small features make the jobs visible:
+a **draft text field** (saved and restored), a **visit counter** (refreshed every time), a
+**stopwatch** (runs only while on screen), a **pulsing custom view** (animation tied to the
+window), a **landscape layout switch**, and **persistent app data** (saved on backgrounding,
+checked after a real kill).
+
+### 8.2 iOS: one visit to Screen B, recorded (`docs/ios-timeline.txt`, step 2)
+
+| # | Method that runs | Job it performs | Why this method |
+|---|---|---|---|
+| 1 | `init` (property initialisers) | `LifecycleView init(frame:)` | Objects can be created before the view exists |
+| 2 | `loadView` | creates the root view | Only builds `view`, no content yet |
+| 3 | `viewDidLoad` | **Build UI once + restore draft** | Runs exactly once per controller, and the view now exists |
+| 4 | `viewWillAppear` | **Refresh data on every appearance** (visit #1, #2, #3…) | Runs every time the screen is about to show |
+| 5 | `didMoveToWindow` (view) | **Start pulse animation** | Only now is the view really on screen |
+| 6 | `viewDidLayoutSubviews` | **Size-based layout** (pill-shaped stopwatch, radius = height/2) | Final sizes are known only after layout |
+| 7 | `layoutSubviews` (view) | **Size-based geometry** (corner radius 20% of height) | The view's own size is final here |
+| 8 | `draw(_:)` (view) | **Custom drawing** | Called when the content must be (re)drawn |
+| 9 | `viewDidAppear` | **Start stopwatch timer** | The screen is fully visible and the transition has finished |
+| 10 | `viewWillDisappear` | **Stop timer + save draft** | Last moment while the screen and its data are still on screen |
+| 11 | `didMoveToWindow` (window = nil) | **Stop pulse animation** | The view left the screen |
+| 12 | `viewDidDisappear` | **Release resources** (keyboard, camera/location) | The screen is gone |
+| 13 | `deinit` | **Final cleanup** (invalidate timer) | The controller is being freed |
+
+Recorded evidence from the run:
+- **Restore and save:** the first visit logged `draft restored = ""`. On leaving, it logged
+  `draft saved = "Hello lifecycle"`, and the second visit logged
+  `draft restored = "Hello lifecycle"` in `viewDidLoad`.
+- **Refresh:** the visit counter went from #1 to #2, because `viewWillAppear` runs on every
+  visit.
+- **Stopwatch:** it started only in `viewDidAppear`, roughly 0.5 s after `viewWillAppear`, once
+  the push animation had finished. It stopped in `viewWillDisappear`, at "stopped at 9s".
+
+**App-level jobs (iOS), recorded:**
+
+| Method / state | Job it performs (recorded) |
+|---|---|
+| `application(_:didFinishLaunchingWithOptions:)` | **One-time app setup**: observers, launch counter (`launch #1`) |
+| `scene(_:willConnectTo:options:)` | **Create the window and root screen** |
+| `sceneWillEnterForeground` | **Refresh data that may be stale** (login, feed) |
+| `sceneDidBecomeActive` | **Resume app-wide work** (session clock started) |
+| `sceneWillResignActive` | **Pause app-wide work** (`session clock stopped after 52s`) |
+| `sceneDidEnterBackground` | **Save user data** (`draft="Hello lifecycle", screenBVisits=2`) |
+| `viewWillTransition(to:with:)` (ScreenA) | **Adapt layout to new size**: buttons become horizontal in landscape |
+
+**Proof that saving in `sceneDidEnterBackground` is right (step 13):** after the app was
+**killed** (no callback ran, step 12), it was launched again. The trace shows
+`One-time app setup … launch #2`, then ScreenB logged
+`draft restored = "Hello lifecycle"` and `visit #3`. The data saved before the kill survived,
+and the UI test asserts this.
+
+### 8.3 Android: one visit to Screen B, recorded (`docs/android-timeline.txt`, step 5)
+
+| # | Method that runs | Job it performs | Why this method |
+|---|---|---|---|
+| 1 | `MainActivity.onPause` | (stop interactive work) | The old screen leaves the foreground first |
+| 2 | `ScreenBActivity.onCreate` / `onStart` | creates the Activity; the Fragment is added | — |
+| 3 | `LifecycleView` constructor | **Create paint objects once** | Never allocate inside `onDraw` |
+| 4 | `Fragment.onCreateView` | **Build the view hierarchy** | Its only job is to return the view |
+| 5 | `Fragment.onViewCreated` | **Bind views + restore saved data** (`draft restored = ""`) | The view now exists, so it is safe to fill |
+| 6 | `Fragment.onStart` | **Refresh data on every start** (`visit #1`) | Runs each time it becomes visible |
+| 7 | `Fragment.onResume` | **Start stopwatch** | Interactive from now on |
+| 8 | `View.onAttachedToWindow` | **Start pulse animation** | The view is in a window |
+| 9 | `View.onSizeChanged` | **Size-based geometry** (radius 64 px) | First moment the real size is known |
+| 10 | `View.onDraw` | **Custom drawing** (prepared objects) | Drawing only |
+| 11 | `MainActivity.onStop` | **Unregister log listener** | The old screen is no longer visible |
+
+Going back (step 6), recorded in this order: `Fragment.onPause` → **Stop stopwatch + save draft**
+(`draft saved = "Hello lifecycle"`); `MainActivity.onStart` → **Register log listener**;
+`Fragment.onStop` → **Release heavy resources**; `View.onDetachedFromWindow` → **Cancel pulse
+animation**; `Fragment.onDestroyView` → **Clear view references**. On the second visit (step 6b),
+`onViewCreated` logged `draft restored = "Hello lifecycle"` and `onStart` logged `visit #2`.
+
+**App-level jobs (Android), recorded:**
+
+| Method / state | Job it performs (recorded) |
+|---|---|
+| `Application.onCreate` | **One-time app setup**: SharedPreferences, foreground observer (`launch #1`) |
+| `MainActivity.onCreate` (first time) | **Build UI + one-time screen setup** (`savedInstanceState == null`) |
+| `MainActivity.onCreate` (after rotation) | **Build UI again, skip one-time work**: state comes from the Bundle |
+| `MainActivity.onStart` / `onStop` | **Register / unregister the log listener**, only while visible |
+| `MainActivity.onDestroy` | **Final cleanup**: "temporary destroy (rotation)" vs "real exit" via `isChangingConfigurations` |
+| `ProcessLifecycleOwner ON_START` | **Refresh app-wide data** |
+| `ProcessLifecycleOwner ON_STOP` | **Save app data to disk** (`draft="Hello lifecycle", screenBVisits=2`) |
+| `Application.onTrimMemory` | **Free memory**: drop caches |
+
+### 8.4 Quick reference: job → method
+
+| Job | iOS | Android |
+|---|---|---|
+| One-time app setup | `didFinishLaunchingWithOptions` | `Application.onCreate` |
+| Create window / first screen | `scene(_:willConnectTo:)` | `Activity.onCreate` |
+| Build a screen's UI once | `viewDidLoad` | `onCreate` (Activity), `onCreateView` (Fragment) |
+| Restore saved data / UI state | `viewDidLoad` (+ state restoration) | `onViewCreated`, `onCreate(savedInstanceState)`, `onRestoreInstanceState` |
+| Refresh data every time it shows | `viewWillAppear` | `onStart` |
+| Size-based layout | `viewDidLayoutSubviews`, `layoutSubviews` | `onSizeChanged`, `onLayout` |
+| Custom drawing | `draw(_:)` | `onDraw` |
+| Start timers, animation, camera, sensors | `viewDidAppear`, view `didMoveToWindow` | `onResume`, view `onAttachedToWindow` |
+| Stop them + save a draft | `viewWillDisappear`, `didMoveToWindow(nil)` | `onPause`, view `onDetachedFromWindow` |
+| Release heavy resources | `viewDidDisappear` | `onStop` |
+| Pause / resume app-wide work | `sceneWillResignActive` / `sceneDidBecomeActive` | `onPause` / `onResume`, `ON_PAUSE` / `ON_RESUME` |
+| **Save data before a possible kill** | **`sceneDidEnterBackground`** | **`onStop`**, `ON_STOP`, `onSaveInstanceState` |
+| Adapt to rotation | `viewWillTransition(to:with:)` | Re-creation: guard with `savedInstanceState`, keep state in Bundle/ViewModel |
+| Free memory | `didReceiveMemoryWarning` | `onTrimMemory` |
+| Final cleanup | `deinit` | `onDestroy` (check `isFinishing`), `onDestroyView` |
+
+### 8.5 Pitfalls found by actually running it
+
+1. **`viewDidLayoutSubviews` is not "everything is laid out".** The first recorded run logged
+   `stopwatch corner radius = height/2 = 0`. The label sits inside a `UIStackView`, which lays out
+   its own children in *its* `layoutSubviews`, after the controller's `viewDidLayoutSubviews`.
+   The fix is to call `content.layoutIfNeeded()` before reading nested sizes (or do the work in
+   that view's own `layoutSubviews`). After the fix the recorded value is
+   `height/2 = 22` (the label is 44 pt tall).
+2. **`onCreate` runs again after rotation.** One-time work must be guarded
+   (`savedInstanceState == null`), as the two different `MainActivity` onCreate jobs show.
+3. **Starting work in `viewWillAppear` / `onStart` is too early for "fully visible" work.** The
+   stopwatch is started in `viewDidAppear` / `onResume` and stopped in their mirror methods, so
+   it never runs off screen.
+4. **A corner radius doesn't clip custom drawing.** The `layoutSubviews` job set
+   `cornerRadius = 24`, but the screenshot showed square corners, because the content painted
+   in `draw(_:)` isn't clipped by default. Setting `clipsToBounds = true` fixed it. The job ran
+   in the right place, but the screenshot exposed a missing property.
+5. **Saving in `viewWillDisappear` / `onPause` covers navigation, but only
+   `sceneDidEnterBackground` / `onStop` covers backgrounding and kills.** Step 13 proves the
+   iOS data survived a kill.
+
+## 9. Testing and results
 
 | Platform | Environment | Test | Result |
 |---|---|---|---|
-| iOS | iPhone simulator, macOS runner (GitHub Actions) | XCUITest `testLifecycleScenarios`: 12 steps | ✅ Passed, 0 failures |
-| Android | Android 10 emulator (Pixel 6 profile) | `LifecycleScenarioTest.runAllLifecycleScenarios`: 9 steps + 3 ordering assertions | ✅ Passed |
+| iOS | iPhone simulator, macOS runner (GitHub Actions) | XCUITest `testLifecycleScenarios`: 15 steps, incl. draft restore, visit counter and **relaunch after kill** | ✅ Passed, 0 failures |
+| Android | Android 10 emulator (Pixel 6 profile) | `LifecycleScenarioTest`: 11 steps, 4 ordering assertions + 11 **job-in-the-right-callback** assertions | ✅ Passed |
 
-Recorded artefacts: `docs/ios-timeline.txt` (109 callbacks), `docs/android-timeline.txt`
-(94 callbacks), raw traces and screenshots in `docs/`. Every push re-runs everything and refreshes
-the [`results` branch](../../tree/results).
+**Android job assertions** (`assertJobIn`) check that each job is logged inside its callback,
+with no other callback of the same component in between:
+- `onCreate` → "Build UI again, skip one-time work" (after rotation)
+- `onStart` → "Register log listener"
+- Fragment `onCreateView` / `onViewCreated` / `onStart` / `onResume` / `onPause` / `onDestroyView`
+- View `onAttachedToWindow` / `onSizeChanged` / `onDetachedFromWindow`
 
-## 9. How to run
+The draft must also be saved in `onPause` and restored on the second visit.
 
-**Android:** open `android/` in Android Studio and run (watch the on-screen log), or run
+**iOS assertions:** the visit label reads #1, #2 and then #3 after the relaunch, and the draft field
+holds "Hello lifecycle" on the second visit **and after the app was killed and relaunched**.
+
+Recorded artefacts: `docs/ios-timeline.txt`, `docs/android-timeline.txt`, the raw traces and
+screenshots in `docs/`. Every push re-runs everything and refreshes the
+[`results` branch](../../tree/results).
+
+## 10. How to run
+
+**Android:** open `android/` in Android Studio and run (watch the on-screen log: purple
+`↳ JOB` lines show the work each method does), or run
 `cd android && ./gradlew connectedDebugAndroidTest` with an emulator running.
 
 **iOS:** on a Mac with Xcode 15+, run `brew install xcodegen && cd ios && xcodegen generate && open
 LifecycleDemo.xcodeproj`, then run on a simulator, or press ⌘U for the scenario test.
 
-## 10. Conclusion
+## 11. Conclusion
 
 Running the lifecycles produced precise, sometimes surprising evidence:
 - iOS launch callbacks run in the *background* state.
@@ -329,5 +488,7 @@ Running the lifecycles produced precise, sometimes surprising evidence:
 - Rotation is a layout change on iOS but a full re-creation on Android.
 - Neither platform calls anything when the app is killed.
 
-Seeing each state execute in order, on both platforms, turns the lifecycle diagrams into concrete
-rules for writing correct apps.
+Part 2 turned those rules into working code. Each job sits in the method whose timing fits it:
+build once, refresh on appear, lay out when sizes are final, run only while visible, save before
+the app can be killed, clean up at the end. The automated checks, including a real kill and
+relaunch, show that the placement is correct on both platforms.
