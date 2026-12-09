@@ -38,7 +38,10 @@ abstract class LoggingActivity : AppCompatActivity() {
         log("onWindowFocusChanged", "hasFocus=$hasFocus"); super.onWindowFocusChanged(hasFocus)
     }
 
-    override fun onUserLeaveHint() { log("onUserLeaveHint", "user is leaving (e.g. Home)"); super.onUserLeaveHint() }
+    override fun onUserLeaveHint() {
+        log("onUserLeaveHint", "user-initiated leave: Home, or starting another Activity")
+        super.onUserLeaveHint()
+    }
 
     override fun onPause() { log("onPause", "losing the foreground"); super.onPause() }
 
