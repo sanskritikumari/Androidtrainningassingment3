@@ -1,0 +1,200 @@
+  1. 06:30:05.520  [APP     ] Application            <init> (constructor)  (process started)
+  2. 06:30:05.521  [APP     ] Application            attachBaseContext
+  3. 06:30:05.579  [APP     ] Application            onCreate  (before any Activity is created)
+  4. 06:30:05.602     ↳ JOB  Application: One-time app setup  (init SharedPreferences + app-foreground observer, launch #1)
+  5. 06:30:05.603  [APP     ] ProcessLifecycleOwner  ON_CREATE
+
+===== Test: 1. Cold launch of MainActivity =====
+  6. 06:30:06.002  [ACTIVITY] MainActivity           onCreate  (savedInstanceState=null (fresh start))
+  7. 06:30:06.393     ↳ JOB  MainActivity: Build UI + one-time screen setup  (first creation (savedInstanceState == null))
+  8. 06:30:06.398  [ACTIVITY] MainActivity           onStart  (visible)
+  9. 06:30:06.408     ↳ JOB  MainActivity: Register log listener + refresh list  (visible from now on)
+ 10. 06:30:06.410  [APP     ] ProcessLifecycleOwner  ON_START  (app came to the FOREGROUND)
+ 11. 06:30:06.410     ↳ JOB  ProcessLifecycleOwner: Refresh app-wide data  (e.g. re-check login, sync)
+ 12. 06:30:06.411  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+ 13. 06:30:06.421  [APP     ] ProcessLifecycleOwner  ON_RESUME  (app is interactive)
+ 14. 06:30:06.447  [ACTIVITY] MainActivity           onAttachedToWindow
+ 15. 06:30:06.999  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+
+===== Test: 2. App goes to the background (like pressing Home) =====
+ 16. 06:30:09.726  [ACTIVITY] MainActivity           onUserLeaveHint  (user-initiated leave: Home, or starting another Activity)
+ 17. 06:30:09.727  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+ 18. 06:30:09.864  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=false)
+ 19. 06:30:10.428  [APP     ] ProcessLifecycleOwner  ON_PAUSE  (app lost focus)
+ 20. 06:30:10.626  [ACTIVITY] MainActivity           onStop  (no longer visible)
+ 21. 06:30:10.626  [APP     ] ProcessLifecycleOwner  ON_STOP  (app went to the BACKGROUND)
+ 22. 06:30:10.626     ↳ JOB  ProcessLifecycleOwner: Save app data to disk (app may be killed next)  (draft="", screenBVisits=0)
+ 23. 06:30:10.627     ↳ JOB  MainActivity: Unregister log listener  (no UI updates while hidden)
+ 24. 06:30:10.632  [ACTIVITY] MainActivity           onSaveInstanceState  (saving UI state)
+
+===== Test: 3. App returns to the foreground =====
+ 25. 06:30:12.882  [ACTIVITY] MainActivity           onRestart  (coming back from stopped)
+ 26. 06:30:12.894  [ACTIVITY] MainActivity           onStart  (visible)
+ 27. 06:30:12.895     ↳ JOB  MainActivity: Register log listener + refresh list  (visible from now on)
+ 28. 06:30:12.899  [APP     ] ProcessLifecycleOwner  ON_START  (app came to the FOREGROUND)
+ 29. 06:30:12.899     ↳ JOB  ProcessLifecycleOwner: Refresh app-wide data  (e.g. re-check login, sync)
+ 30. 06:30:12.899  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+ 31. 06:30:12.900  [APP     ] ProcessLifecycleOwner  ON_RESUME  (app is interactive)
+ 32. 06:30:13.032  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+
+===== Test: 4. Configuration change (rotation): Activity destroyed and re-created =====
+ 33. 06:30:14.554  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+ 34. 06:30:14.555  [ACTIVITY] MainActivity           onStop  (no longer visible)
+ 35. 06:30:14.555     ↳ JOB  MainActivity: Unregister log listener  (no UI updates while hidden)
+ 36. 06:30:14.556  [ACTIVITY] MainActivity           onSaveInstanceState  (saving UI state)
+ 37. 06:30:14.556  [ACTIVITY] MainActivity           onDestroy  (isFinishing=false, isChangingConfigurations=true)
+ 38. 06:30:14.557     ↳ JOB  MainActivity: Final cleanup  (temporary destroy (rotation): keep shared state)
+ 39. 06:30:14.574  [ACTIVITY] MainActivity           onCreate  (savedInstanceState=present (re-created))
+ 40. 06:30:14.586     ↳ JOB  MainActivity: Build UI again, skip one-time work  (re-created after a configuration change; state comes from the Bundle)
+ 41. 06:30:14.589  [ACTIVITY] MainActivity           onStart  (visible)
+ 42. 06:30:14.590     ↳ JOB  MainActivity: Register log listener + refresh list  (visible from now on)
+ 43. 06:30:14.591  [ACTIVITY] MainActivity           onRestoreInstanceState
+ 44. 06:30:14.591  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+ 45. 06:30:14.596  [ACTIVITY] MainActivity           onAttachedToWindow
+ 46. 06:30:14.687  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+
+===== Test: 5. Navigate MainActivity → ScreenBActivity (visit 1), type a draft =====
+ 47. 06:30:16.531  [ACTIVITY] MainActivity           onUserLeaveHint  (user-initiated leave: Home, or starting another Activity)
+ 48. 06:30:16.537  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+ 49. 06:30:16.624  [ACTIVITY] ScreenBActivity        onCreate  (savedInstanceState=null (fresh start))
+ 50. 06:30:16.663  [ACTIVITY] ScreenBActivity        onStart  (visible)
+ 51. 06:30:16.666  [FRAGMENT] LifecycleFragment      onAttach  (attached to ScreenBActivity)
+ 52. 06:30:16.668  [FRAGMENT] LifecycleFragment      onCreate  (savedInstanceState=null)
+ 53. 06:30:16.675  [FRAGMENT] LifecycleFragment      onCreateView  (building the fragment's view)
+ 54. 06:30:16.690  [VIEW    ] LifecycleView          <init> (constructor)
+ 55. 06:30:16.690     ↳ JOB  LifecycleView: Create paint objects once  (never allocate inside onDraw)
+ 56. 06:30:16.690     ↳ JOB  LifecycleFragment: Build the view hierarchy  (labels, draft field, custom LifecycleView)
+ 57. 06:30:16.691  [FRAGMENT] LifecycleFragment      onViewCreated
+ 58. 06:30:16.691     ↳ JOB  LifecycleFragment: Bind views + restore saved data  (draft restored = "", stopwatch = 0s)
+ 59. 06:30:16.695  [FRAGMENT] LifecycleFragment      onViewStateRestored
+ 60. 06:30:16.697  [FRAGMENT] LifecycleFragment      onStart
+ 61. 06:30:16.698     ↳ JOB  LifecycleFragment: Refresh data on every start  (visit #1)
+ 62. 06:30:16.699  [ACTIVITY] ScreenBActivity        onResume  (in the foreground, interactive)
+ 63. 06:30:16.700  [FRAGMENT] LifecycleFragment      onResume
+ 64. 06:30:16.701     ↳ JOB  LifecycleFragment: Start stopwatch  (only while the screen is interactive)
+ 65. 06:30:16.706  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=false)
+ 66. 06:30:16.724  [ACTIVITY] ScreenBActivity        onAttachedToWindow
+ 67. 06:30:16.729  [VIEW    ] LifecycleView          onAttachedToWindow  (now part of a window)
+ 68. 06:30:16.730     ↳ JOB  LifecycleView: Start pulse animation  (view is now in a window)
+ 69. 06:30:16.730  [VIEW    ] LifecycleView          onWindowVisibilityChanged  (VISIBLE)
+ 70. 06:30:16.737  [VIEW    ] LifecycleView          onMeasure  (parent proposes a size)
+ 71. 06:30:16.763  [VIEW    ] LifecycleView          onSizeChanged  (0x0 → 600x320)
+ 72. 06:30:16.766     ↳ JOB  LifecycleView: Size-based geometry  (corner radius = 20% of height = 64px)
+ 73. 06:30:16.766  [VIEW    ] LifecycleView          onLayout  (changed=true)
+ 74. 06:30:16.780  [VIEW    ] LifecycleView          onDraw  (first frame drawn)
+ 75. 06:30:16.780     ↳ JOB  LifecycleView: Custom drawing  (rounded box + title, using prepared objects)
+ 76. 06:30:17.094  [ACTIVITY] ScreenBActivity        onWindowFocusChanged  (hasFocus=true)
+ 77. 06:30:17.312  [ACTIVITY] MainActivity           onStop  (no longer visible)
+ 78. 06:30:17.313     ↳ JOB  MainActivity: Unregister log listener  (no UI updates while hidden)
+ 79. 06:30:17.314  [ACTIVITY] MainActivity           onSaveInstanceState  (saving UI state)
+
+===== Test: 6. Back from ScreenB to MainActivity (draft saved in onPause) =====
+ 80. 06:30:21.224  [ACTIVITY] ScreenBActivity        onPause  (losing the foreground)
+ 81. 06:30:21.224  [FRAGMENT] LifecycleFragment      onPause
+ 82. 06:30:21.225     ↳ JOB  LifecycleFragment: Stop stopwatch + save draft  (stopped at 4s, draft saved = "Hello lifecycle")
+ 83. 06:30:21.231  [ACTIVITY] MainActivity           onRestart  (coming back from stopped)
+ 84. 06:30:21.232  [ACTIVITY] MainActivity           onStart  (visible)
+ 85. 06:30:21.232     ↳ JOB  MainActivity: Register log listener + refresh list  (visible from now on)
+ 86. 06:30:21.233  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+ 87. 06:30:21.310  [ACTIVITY] ScreenBActivity        onWindowFocusChanged  (hasFocus=false)
+ 88. 06:30:21.311  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+ 89. 06:30:21.351  [VIEW    ] LifecycleView          onWindowVisibilityChanged  (GONE)
+ 90. 06:30:21.408  [ACTIVITY] ScreenBActivity        onStop  (no longer visible)
+ 91. 06:30:21.409  [FRAGMENT] LifecycleFragment      onStop
+ 92. 06:30:21.409     ↳ JOB  LifecycleFragment: Release heavy resources  (would stop camera, sensors or location updates here)
+ 93. 06:30:21.411  [ACTIVITY] ScreenBActivity        onDestroy  (isFinishing=true, isChangingConfigurations=false)
+ 94. 06:30:21.412  [VIEW    ] LifecycleView          onDetachedFromWindow  (removed from the window)
+ 95. 06:30:21.412     ↳ JOB  LifecycleView: Cancel pulse animation  (prevents a leak after the view is gone)
+ 96. 06:30:21.413  [FRAGMENT] LifecycleFragment      onDestroyView  (view is torn down, Fragment object may live on)
+ 97. 06:30:21.413     ↳ JOB  LifecycleFragment: Clear view references  (avoid leaking the destroyed view)
+ 98. 06:30:21.420  [FRAGMENT] LifecycleFragment      onDestroy
+ 99. 06:30:21.420  [FRAGMENT] LifecycleFragment      onDetach
+
+===== Test: 6b. Open ScreenB again (draft restored in onViewCreated, visit 2) =====
+100. 06:30:24.116  [ACTIVITY] MainActivity           onUserLeaveHint  (user-initiated leave: Home, or starting another Activity)
+101. 06:30:24.116  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+102. 06:30:24.188  [ACTIVITY] ScreenBActivity        onCreate  (savedInstanceState=null (fresh start))
+103. 06:30:24.207  [ACTIVITY] ScreenBActivity        onStart  (visible)
+104. 06:30:24.208  [FRAGMENT] LifecycleFragment      onAttach  (attached to ScreenBActivity)
+105. 06:30:24.208  [FRAGMENT] LifecycleFragment      onCreate  (savedInstanceState=null)
+106. 06:30:24.209  [FRAGMENT] LifecycleFragment      onCreateView  (building the fragment's view)
+107. 06:30:24.215  [VIEW    ] LifecycleView          <init> (constructor)
+108. 06:30:24.216     ↳ JOB  LifecycleView: Create paint objects once  (never allocate inside onDraw)
+109. 06:30:24.216     ↳ JOB  LifecycleFragment: Build the view hierarchy  (labels, draft field, custom LifecycleView)
+110. 06:30:24.217  [FRAGMENT] LifecycleFragment      onViewCreated
+111. 06:30:24.218     ↳ JOB  LifecycleFragment: Bind views + restore saved data  (draft restored = "Hello lifecycle", stopwatch = 0s)
+112. 06:30:24.218  [FRAGMENT] LifecycleFragment      onViewStateRestored
+113. 06:30:24.219  [FRAGMENT] LifecycleFragment      onStart
+114. 06:30:24.220     ↳ JOB  LifecycleFragment: Refresh data on every start  (visit #2)
+115. 06:30:24.222  [ACTIVITY] ScreenBActivity        onResume  (in the foreground, interactive)
+116. 06:30:24.224  [FRAGMENT] LifecycleFragment      onResume
+117. 06:30:24.224     ↳ JOB  LifecycleFragment: Start stopwatch  (only while the screen is interactive)
+118. 06:30:24.231  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=false)
+119. 06:30:24.236  [ACTIVITY] ScreenBActivity        onAttachedToWindow
+120. 06:30:24.263  [VIEW    ] LifecycleView          onAttachedToWindow  (now part of a window)
+121. 06:30:24.264     ↳ JOB  LifecycleView: Start pulse animation  (view is now in a window)
+122. 06:30:24.264  [VIEW    ] LifecycleView          onWindowVisibilityChanged  (VISIBLE)
+123. 06:30:24.268  [VIEW    ] LifecycleView          onMeasure  (parent proposes a size)
+124. 06:30:24.281  [VIEW    ] LifecycleView          onSizeChanged  (0x0 → 600x320)
+125. 06:30:24.282     ↳ JOB  LifecycleView: Size-based geometry  (corner radius = 20% of height = 64px)
+126. 06:30:24.282  [VIEW    ] LifecycleView          onLayout  (changed=true)
+127. 06:30:24.308  [VIEW    ] LifecycleView          onDraw  (first frame drawn)
+128. 06:30:24.308     ↳ JOB  LifecycleView: Custom drawing  (rounded box + title, using prepared objects)
+129. 06:30:24.387  [ACTIVITY] ScreenBActivity        onWindowFocusChanged  (hasFocus=true)
+130. 06:30:24.551  [ACTIVITY] MainActivity           onStop  (no longer visible)
+131. 06:30:24.552     ↳ JOB  MainActivity: Unregister log listener  (no UI updates while hidden)
+132. 06:30:24.553  [ACTIVITY] MainActivity           onSaveInstanceState  (saving UI state)
+
+===== Test: 6c. Back to MainActivity =====
+133. 06:30:26.945  [ACTIVITY] ScreenBActivity        onPause  (losing the foreground)
+134. 06:30:26.946  [FRAGMENT] LifecycleFragment      onPause
+135. 06:30:26.946     ↳ JOB  LifecycleFragment: Stop stopwatch + save draft  (stopped at 2s, draft saved = "Hello lifecycle")
+136. 06:30:26.958  [ACTIVITY] MainActivity           onRestart  (coming back from stopped)
+137. 06:30:26.959  [ACTIVITY] MainActivity           onStart  (visible)
+138. 06:30:26.960     ↳ JOB  MainActivity: Register log listener + refresh list  (visible from now on)
+139. 06:30:26.961  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+140. 06:30:26.963  [ACTIVITY] ScreenBActivity        onWindowFocusChanged  (hasFocus=false)
+141. 06:30:27.062  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+142. 06:30:27.101  [VIEW    ] LifecycleView          onWindowVisibilityChanged  (GONE)
+143. 06:30:27.127  [ACTIVITY] ScreenBActivity        onStop  (no longer visible)
+144. 06:30:27.128  [FRAGMENT] LifecycleFragment      onStop
+145. 06:30:27.128     ↳ JOB  LifecycleFragment: Release heavy resources  (would stop camera, sensors or location updates here)
+146. 06:30:27.129  [ACTIVITY] ScreenBActivity        onDestroy  (isFinishing=true, isChangingConfigurations=false)
+147. 06:30:27.130  [VIEW    ] LifecycleView          onDetachedFromWindow  (removed from the window)
+148. 06:30:27.130     ↳ JOB  LifecycleView: Cancel pulse animation  (prevents a leak after the view is gone)
+149. 06:30:27.132  [FRAGMENT] LifecycleFragment      onDestroyView  (view is torn down, Fragment object may live on)
+150. 06:30:27.135     ↳ JOB  LifecycleFragment: Clear view references  (avoid leaking the destroyed view)
+151. 06:30:27.135  [FRAGMENT] LifecycleFragment      onDestroy
+152. 06:30:27.136  [FRAGMENT] LifecycleFragment      onDetach
+
+===== Test: 7. Open dialog-themed Activity (MainActivity stays partly visible) =====
+153. 06:30:29.794  [ACTIVITY] MainActivity           onUserLeaveHint  (user-initiated leave: Home, or starting another Activity)
+154. 06:30:29.794  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+155. 06:30:29.849  [ACTIVITY] DialogActivity         onCreate  (savedInstanceState=null (fresh start))
+156. 06:30:29.884  [ACTIVITY] DialogActivity         onStart  (visible)
+157. 06:30:29.887  [ACTIVITY] DialogActivity         onResume  (in the foreground, interactive)
+158. 06:30:29.894  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=false)
+159. 06:30:29.911  [ACTIVITY] DialogActivity         onAttachedToWindow
+160. 06:30:30.034  [ACTIVITY] DialogActivity         onWindowFocusChanged  (hasFocus=true)
+
+===== Test: 8. Close the dialog Activity =====
+161. 06:30:32.576  [ACTIVITY] DialogActivity         onPause  (losing the foreground)
+162. 06:30:32.583  [ACTIVITY] MainActivity           onResume  (in the foreground, interactive)
+163. 06:30:32.595  [ACTIVITY] DialogActivity         onWindowFocusChanged  (hasFocus=false)
+164. 06:30:32.596  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=true)
+165. 06:30:32.695  [ACTIVITY] DialogActivity         onStop  (no longer visible)
+166. 06:30:32.696  [ACTIVITY] DialogActivity         onDestroy  (isFinishing=true, isChangingConfigurations=false)
+
+===== Test: 9. Finish: MainActivity is closed and destroyed =====
+167. 06:30:35.029  [ACTIVITY] MainActivity           onUserLeaveHint  (user-initiated leave: Home, or starting another Activity)
+168. 06:30:35.030  [ACTIVITY] MainActivity           onPause  (losing the foreground)
+169. 06:30:35.082  [ACTIVITY] MainActivity           onWindowFocusChanged  (hasFocus=false)
+170. 06:30:35.473  [ACTIVITY] MainActivity           onStop  (no longer visible)
+171. 06:30:35.474     ↳ JOB  MainActivity: Unregister log listener  (no UI updates while hidden)
+172. 06:30:35.484  [ACTIVITY] MainActivity           onDestroy  (isFinishing=true, isChangingConfigurations=false)
+173. 06:30:35.484     ↳ JOB  MainActivity: Final cleanup  (real exit (isFinishing=true): release everything)
+174. 06:30:35.751  [APP     ] ProcessLifecycleOwner  ON_PAUSE  (app lost focus)
+175. 06:30:35.751  [APP     ] ProcessLifecycleOwner  ON_STOP  (app went to the BACKGROUND)
+176. 06:30:35.751     ↳ JOB  ProcessLifecycleOwner: Save app data to disk (app may be killed next)  (draft="Hello lifecycle", screenBVisits=2)
+
+===== Test: END of scenarios =====

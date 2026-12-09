@@ -1,0 +1,16 @@
+2026-12-09T06:33:23.593Z|STEP|UITest|1. Cold launch|
+2026-12-09T06:33:43.302Z|STEP|UITest|2. Push ScreenB onto the navigation stack (visit 1)|
+2026-12-09T06:33:53.599Z|STEP|UITest|3. Pop back to ScreenA (draft is saved in viewWillDisappear)|
+2026-12-09T06:33:57.461Z|STEP|UITest|3b. Push ScreenB again (draft restored in viewDidLoad, visit 2)|
+2026-12-09T06:34:02.612Z|STEP|UITest|3c. Pop back to ScreenA|
+2026-12-09T06:34:07.181Z|STEP|UITest|4. Present a page sheet|
+2026-12-09T06:34:12.068Z|STEP|UITest|5. Dismiss the page sheet|
+2026-12-09T06:34:14.878Z|STEP|UITest|6. Present full screen|
+2026-12-09T06:34:19.592Z|STEP|UITest|7. Dismiss full screen|
+2026-12-09T06:34:24.077Z|STEP|UITest|8. Rotate to landscape|
+2026-12-09T06:34:27.599Z|STEP|UITest|9. Rotate back to portrait|
+2026-12-09T06:34:30.293Z|STEP|UITest|10. Home button: app goes to the background|
+2026-12-09T06:34:33.786Z|STEP|UITest|11. App returns to the foreground|
+2026-12-09T06:34:38.030Z|STEP|UITest|12. App is terminated (killed, as the system does)|
+2026-12-09T06:34:40.583Z|STEP|UITest|13. Relaunch after the kill (data saved in sceneDidEnterBackground survived)|
+2026-12-09T06:34:50.475Z|STEP|UITest|14. End|
