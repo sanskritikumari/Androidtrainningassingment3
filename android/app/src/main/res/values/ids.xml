@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btn_open_b" type="id" />
+    <item name="btn_open_dialog" type="id" />
+    <item name="btn_clear" type="id" />
+    <item name="btn_close_dialog" type="id" />
+    <item name="log_list" type="id" />
+    <item name="fragment_container" type="id" />
+</resources>

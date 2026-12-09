@@ -1,0 +1,54 @@
+# XcodeGen spec: `xcodegen generate` creates LifecycleDemo.xcodeproj from this file.
+name: LifecycleDemo
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  LifecycleDemo:
+    type: application
+    platform: iOS
+    sources: [LifecycleDemo]
+    info:
+      path: LifecycleDemo/Info.plist
+      properties:
+        CFBundleDisplayName: Lifecycle
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.LifecycleDemo
+        TARGETED_DEVICE_FAMILY: "1"
+  LifecycleDemoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [LifecycleDemoUITests]
+    dependencies:
+      - target: LifecycleDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.LifecycleDemoUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: LifecycleDemo
+schemes:
+  LifecycleDemo:
+    build:
+      targets:
+        LifecycleDemo: all
+        LifecycleDemoUITests: [test]
+    test:
+      targets: [LifecycleDemoUITests]
